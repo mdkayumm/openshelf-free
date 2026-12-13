@@ -162,7 +162,7 @@ def page(title, description, body, canonical):
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/styles.css"></head><body>
 <header class="topbar"><a class="brand" href="/">🌍 OpenShelf</a>
-<nav><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a></nav></header>
+<nav><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav></header>
 <main>{body}</main>
 <footer><p>OpenShelf · Free for everyone · Public-domain and openly licensed works, linked to their sources. Verify the license on the source page before commercial use.</p></footer>
 </body></html>"""
@@ -176,7 +176,7 @@ def build(catalog):
         shutil.copy(ROOT / name, DIST / name)
     slim = [{k: i.get(k, "") for k in
              ["kind", "title", "creator", "year", "license", "source", "url", "thumb", "slug"]}
-            for i in catalog[-60:]]
+            for i in reversed(catalog)]
     (DIST / "catalog.json").write_text(
         json.dumps(slim, ensure_ascii=False), encoding="utf-8")
 
@@ -189,7 +189,7 @@ def build(catalog):
         body = f"""<section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
 <h1>{icon} {html.escape(heading)}</h1><p class="sub">{html.escape(intro)}</p>
 <p class="sub">{len(items)} items and growing every day.</p></section>
-<section class="grid">{''.join(card(i, '/') for i in items[:120])}</section>"""
+<section class="grid">{''.join(card(i, '/') for i in items)}</section>"""
         (folder / "index.html").write_text(
             page(heading, intro, body, f"{SITE}/{path}/"), encoding="utf-8")
         urls.append(f"{SITE}/{path}/")
@@ -225,6 +225,48 @@ Source: {html.escape(item['source'])}</p>
             page(item["title"], desc, body, f"{SITE}/item/{item['slug']}.html"),
             encoding="utf-8")
         urls.append(f"{SITE}/item/{item['slug']}.html")
+
+    # Browse-all page: every item, searchable in the browser
+    browse = DIST / "browse"; browse.mkdir()
+    counts = {k: sum(1 for i in catalog if i["kind"] == k) for k in KIND_META}
+    body = f"""<section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
+<h1>Browse everything on OpenShelf</h1>
+<p class="sub">{len(catalog)} free items: {counts['film']} movies, {counts['music']} music &amp; sound, {counts['image']} images, {counts['book']} books &amp; audiobooks. New items are added every day.</p>
+<p><input id="q" type="search" placeholder="Search {len(catalog)} free items..." style="width:100%;max-width:560px;padding:14px 18px;border-radius:12px;font-size:17px">
+<select id="kind" style="padding:14px;border-radius:12px;font-size:16px"><option value="">All kinds</option><option value="film">Movies</option><option value="music">Music</option><option value="image">Images</option><option value="book">Books</option></select></p>
+<p class="sub" id="count"></p></section><section class="grid" id="grid"></section>
+<p style="text-align:center"><button id="more" class="open" style="padding:14px 28px;border-radius:12px;font-size:16px">Show more</button></p>
+<script>
+let all=[],shown=60;
+const grid=document.getElementById('grid'),q=document.getElementById('q'),kind=document.getElementById('kind'),count=document.getElementById('count');
+function esc(t){{return (t||'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}
+function filtered(){{const t=q.value.toLowerCase();return all.filter(i=>(!kind.value||i.kind===kind.value)&&(!t||(i.title+' '+(i.creator||'')).toLowerCase().includes(t)))}}
+function render(){{const f=filtered();count.textContent=f.length+' items found';grid.innerHTML=f.slice(0,shown).map(i=>'<article class="card">'+(i.thumb?'<img loading="lazy" src="'+esc(i.thumb)+'" alt="">':'<div class="noimg">🌍</div>')+'<div class="body"><span class="badge">'+esc(i.kind)+'</span><h3><a href="/item/'+i.slug+'.html">'+esc(i.title)+'</a></h3><p class="meta">'+esc(i.creator||'')+'<br>Source: '+esc(i.source)+'</p><div class="actions"><a class="open" href="/item/'+i.slug+'.html">Details</a><a class="copy" href="'+esc(i.url)+'" target="_blank" rel="noopener">Open source</a></div></div></article>').join('')}}
+fetch('/catalog.json').then(r=>r.json()).then(d=>{{all=d;render()}});
+q.oninput=kind.onchange=()=>{{shown=60;render()}};
+document.getElementById('more').onclick=()=>{{shown+=60;render()}};
+</script>"""
+    (browse / "index.html").write_text(page(
+        "Browse All Free Movies, Music, Images and Books",
+        f"Browse {len(catalog)} free public-domain and openly licensed movies, music, images, books and audiobooks on OpenShelf.",
+        body, f"{SITE}/browse/"), encoding="utf-8")
+    urls.append(f"{SITE}/browse/")
+
+    # Homepage: live counts + latest items, visible without searching
+    home = (DIST / "index.html").read_text(encoding="utf-8")
+    latest = "".join(card(i, "/") for i in list(reversed(catalog))[:24])
+    stats = f"""<section class="hero"><h2>Everything here is free and legal</h2>
+<p class="sub"><strong>{len(catalog)} items</strong> and growing by 150 every day:
+<a href="/free-movies/">{counts['film']} free movies</a> ·
+<a href="/free-music/">{counts['music']} free music &amp; sound</a> ·
+<a href="/free-images/">{counts['image']} free images</a> ·
+<a href="/free-books/">{counts['book']} free books &amp; audiobooks</a></p>
+<p><a class="open" style="display:inline-block;padding:14px 26px;border-radius:12px;font-size:17px" href="/browse/">Browse all {len(catalog)} free items</a></p></section>
+<section><h2 style="text-align:center">Latest additions</h2><div class="grid">{latest}</div>
+<p style="text-align:center"><a href="/browse/">See everything →</a></p></section>"""
+    if "</main>" in home:
+        home = home.replace("</main>", stats + "</main>", 1)
+        (DIST / "index.html").write_text(home, encoding="utf-8")
 
     today = date.today().isoformat()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
