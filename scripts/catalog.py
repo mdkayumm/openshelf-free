@@ -274,12 +274,29 @@ document.getElementById('more').onclick=()=>{{shown+=60;render()}};
     sitemap += [f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
     sitemap.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sitemap), encoding="utf-8")
+    (DIST / "b6288f02a0f300f929afffbb76610982.txt").write_text("b6288f02a0f300f929afffbb76610982", encoding="utf-8")
     (DIST / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     return len(urls)
 
 
+def indexnow_ping():
+    """Tell Bing/Yandex about live pages (previous deploy). Never fails the run."""
+    try:
+        req = urllib.request.Request(SITE + "/sitemap.xml", headers={"User-Agent": "OpenShelf/1.0"})
+        xml = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        urls = re.findall(r"<loc>([^<]+)</loc>", xml)[:10000]
+        body = json.dumps({"host": "openshelf-free.pages.dev", "key": "b6288f02a0f300f929afffbb76610982",
+                            "keyLocation": SITE + "/b6288f02a0f300f929afffbb76610982.txt", "urlList": urls}).encode()
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        print("indexnow", urllib.request.urlopen(req, timeout=30).status, len(urls))
+    except Exception as e:
+        print("indexnow skipped:", e)
+
+
 def main():
+    indexnow_ping()
     target = int(sys.argv[1]) if len(sys.argv) > 1 else 150
     DATA.mkdir(exist_ok=True)
     catalog_path = DATA / "catalog.json"
