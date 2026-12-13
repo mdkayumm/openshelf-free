@@ -135,16 +135,33 @@ KIND_META = {
 }
 
 
+KIND_ICONS = {
+    "film": '<svg aria-hidden="true"><use href="#icon-film"></use></svg>',
+    "music": '<svg aria-hidden="true"><use href="#icon-music"></use></svg>',
+    "image": '<svg aria-hidden="true"><use href="#icon-image"></use></svg>',
+    "book": '<svg aria-hidden="true"><use href="#icon-book"></use></svg>',
+}
+
+
 def card(item, prefix=""):
     label = license_label(item.get("license"))
     warn = " warn" if "Check" in label or "Non-commercial" in label else ""
-    media = (f'<img loading="lazy" src="{html.escape(item["thumb"])}" alt="">'
+    kind_label = KIND_META[item["kind"]][0]
+    icon = KIND_ICONS[item["kind"]]
+    attribution = item.get("attribution") or (
+        f"{item['title']} — {item.get('creator') or 'Unknown creator'} · "
+        f"Source: {item['source']} · License: {label} · {item['url']}")
+    media = (f'<div class="card-media"><img loading="lazy" width="640" height="360" '
+             f'src="{html.escape(item["thumb"])}" alt="{html.escape(item["title"])}">'
+             f'<span class="kind-tag">{icon}{html.escape(kind_label)}</span></div>'
              if item.get("thumb") else
-             f'<div class="noimg">{KIND_META[item["kind"]][1]}</div>')
-    return f"""<article class="card">{media}<div class="body">
-<span class="badge{warn}">{html.escape(KIND_META[item['kind']][0])} · {html.escape(label)}</span>
-<h3><a href="{prefix}item/{item['slug']}.html">{html.escape(item['title'])}</a></h3>
+             f'<div class="card-media"><div class="noimg" aria-hidden="true">{icon}</div>'
+             f'<span class="kind-tag">{icon}{html.escape(kind_label)}</span></div>')
+    return f"""<article class="card kind-{item['kind']}">{media}<div class="body">
+<span class="badge{warn}">{html.escape(kind_label)} · {html.escape(label)}</span>
+<h3><a class="card-link" href="{prefix}item/{item['slug']}.html">{html.escape(item['title'])}</a></h3>
 <p class="meta">{html.escape(item.get('creator') or '')}{' · ' + html.escape(item['year']) if item.get('year') else ''}<br>Source: {html.escape(item['source'])}</p>
+<p class="meta credit-line">Credit: {html.escape(item.get('creator') or 'Unknown creator')} · {html.escape(item['source'])} · {html.escape(label)}</p>
 <div class="actions"><a class="open" href="{prefix}item/{item['slug']}.html">Details</a>
 <a class="copy" href="{html.escape(item['url'])}" target="_blank" rel="noopener">Open source</a></div>
 </div></article>"""
@@ -160,11 +177,39 @@ def page(title, description, body, canonical):
 <meta property="og:title" content="{html.escape(title)} | OpenShelf">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/styles.css"></head><body>
-<header class="topbar"><a class="brand" href="/">🌍 OpenShelf</a>
-<nav><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav></header>
-<main>{body}</main>
-<footer><p>OpenShelf · Free for everyone · Public-domain and openly licensed works, linked to their sources. Verify the license on the source page before commercial use.</p></footer>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme</script></head><body>
+<svg class="svg-sprite" aria-hidden="true"><symbol id="icon-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol><symbol id="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol><symbol id="icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 2-2 4 4"/></symbol><symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span>OpenShelf</span></a>
+<nav id="mainNav" class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav>
+<div class="header-actions">
+<button id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+<button id="langToggle" type="button">বাংলা</button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">{body}</main>
+<footer>
+<nav aria-label="Footer navigation"><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav>
+<p>OpenShelf · Free for everyone · Public-domain and openly licensed works, linked to their sources. Verify the license on the source page before commercial use.</p></footer>
+<script>
+const burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
+burger.addEventListener('click',()=>{{const open=mainNav.classList.toggle('open');burger.setAttribute('aria-expanded',String(open));}});
+mainNav.addEventListener('click',e=>{{if(e.target.closest('a')){{mainNav.classList.remove('open');burger.setAttribute('aria-expanded','false');}}}});
+const themeToggle=document.getElementById('themeToggle');
+const moonIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
+const sunIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function syncThemeButton(){{const dark=document.documentElement.dataset.theme==='dark';themeToggle.innerHTML=dark?sunIcon:moonIcon;themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Light mode':'Dark mode');}}
+syncThemeButton();
+themeToggle.addEventListener('click',()=>{{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.theme=next;syncThemeButton();}});
+let lang='en';
+document.getElementById('langToggle').addEventListener('click',e=>{{lang=lang==='en'?'bn':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);e.target.textContent=lang==='en'?'বাংলা':'English';}});
+document.addEventListener('error',e=>{{const img=e.target;if(img instanceof HTMLImageElement){{img.classList.add('is-broken');img.closest('.card-media')?.classList.add('is-broken');}}}},true);
+</script>
 </body></html>"""
 
 
@@ -187,9 +232,23 @@ def build(catalog):
         folder = DIST / path
         folder.mkdir()
         body = f"""<section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
-<h1>{icon} {html.escape(heading)}</h1><p class="sub">{html.escape(intro)}</p>
+<h1>{html.escape(heading)}</h1><p class="sub">{html.escape(intro)}</p>
 <p class="sub">{len(items)} items and growing every day.</p></section>
-<section class="grid">{''.join(card(i, '/') for i in items)}</section>"""
+<section class="grid category-grid" id="categoryGrid">{''.join(card(i, '/') for i in items)}</section>
+<p class="more-wrap"><button class="open show-more category-more" type="button" hidden>Show more</button></p>
+<script>
+(() => {{
+  const cards=[...document.querySelectorAll('#categoryGrid .card')];
+  const button=document.querySelector('.category-more');
+  let shown=60;
+  function apply() {{
+    cards.forEach((card,index)=>card.classList.toggle('hidden-card',index>=shown));
+    button.hidden=shown>=cards.length;
+  }}
+  button.addEventListener('click',()=>{{shown+=60;apply();}});
+  apply();
+}})();
+</script>"""
         (folder / "index.html").write_text(
             page(heading, intro, body, f"{SITE}/{path}/"), encoding="utf-8")
         urls.append(f"{SITE}/{path}/")
@@ -203,22 +262,32 @@ def build(catalog):
         attribution = item.get("attribution") or (
             f"{item['title']} — {item.get('creator') or 'Unknown creator'} · "
             f"Source: {item['source']} · License: {label} · {item['url']}")
-        media = (f'<img src="{html.escape(item["thumb"])}" alt="" style="max-width:100%;border-radius:16px">'
-                 if item.get("thumb") else "")
-        player = (f'<p><audio controls preload="none" src="{html.escape(item["audio"])}" style="width:100%"></audio></p>'
+        warn = " warn" if "Check" in label or "Non-commercial" in label else ""
+        media = (f'<div class="item-media"><img width="960" height="540" src="{html.escape(item["thumb"])}" '
+                 f'alt="{html.escape(item["title"])}"></div>'
+                 if item.get("thumb") else
+                 f'<div class="item-media"><div class="noimg" aria-hidden="true">{KIND_ICONS[item["kind"]]}</div></div>')
+        player = (f'<p><audio controls preload="none" src="{html.escape(item["audio"])}"></audio></p>'
                   if item.get("audio") else "")
-        body = f"""<section class="panel" style="margin-top:26px">
-<p class="meta"><a href="/">Home</a> · <a href="/{KIND_META[item['kind']][2]}/">{kind_label}</a></p>
+        related = [i for i in reversed(catalog)
+                   if i["kind"] == item["kind"] and i["slug"] != item["slug"]][:8]
+        body = f"""<section class="panel">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/{KIND_META[item['kind']][2]}/">{kind_label}</a><span aria-hidden="true">›</span><span aria-current="page">{html.escape(item['title'])}</span></nav>
+<div class="itemwrap">
+<div>{media}{player}</div>
+<div class="item-details">
 <h1>{html.escape(item['title'])}</h1>
-<p><span class="badge">{html.escape(label)}</span></p>
-{media}{player}
+<p><span class="badge{warn}">{html.escape(label)}</span></p>
 <p class="meta">Creator: {html.escape(item.get('creator') or 'Unknown')}{' · Year: ' + html.escape(item['year']) if item.get('year') else ''}<br>
 Source: {html.escape(item['source'])}</p>
 <p>{html.escape(item.get('description') or '')}</p>
-<p><a class="open" style="display:inline-block;padding:12px 22px;border-radius:10px" href="{html.escape(item['url'])}" target="_blank" rel="noopener">Open at source — watch / read / listen / download</a></p>
-<h2>Credit text</h2><p class="meta">{html.escape(attribution)}</p>
+<p><a class="open source-button" href="{html.escape(item['url'])}" target="_blank" rel="noopener">Open at source — watch / read / listen / download</a></p>
+<h2>Credit text</h2><p class="credit">{html.escape(attribution)}</p>
 <p class="note">Copyright terms differ by country. Verify the license on the source page before commercial use.</p>
-</section>"""
+</div></div>
+</section>
+<section class="panel"><div class="section-head"><h2>More like this</h2></div>
+<div class="grid">{''.join(card(i, '/') for i in related)}</div></section>"""
         desc = (item.get("description") or
                 f"{item['title']} — free {kind_label.lower()} on OpenShelf, {label}.")[:155]
         (item_dir / f"{item['slug']}.html").write_text(
@@ -232,19 +301,64 @@ Source: {html.escape(item['source'])}</p>
     body = f"""<section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
 <h1>Browse everything on OpenShelf</h1>
 <p class="sub">{len(catalog)} free items: {counts['film']} movies, {counts['music']} music &amp; sound, {counts['image']} images, {counts['book']} books &amp; audiobooks. New items are added every day.</p>
-<p><input id="q" type="search" placeholder="Search {len(catalog)} free items..." style="width:100%;max-width:560px;padding:14px 18px;border-radius:12px;font-size:17px">
-<select id="kind" style="padding:14px;border-radius:12px;font-size:16px"><option value="">All kinds</option><option value="film">Movies</option><option value="music">Music</option><option value="image">Images</option><option value="book">Books</option></select></p>
-<p class="sub" id="count"></p></section><section class="grid" id="grid"></section>
-<p style="text-align:center"><button id="more" class="open" style="padding:14px 28px;border-radius:12px;font-size:16px">Show more</button></p>
+<button id="filterToggle" class="filter-toggle" type="button" aria-controls="browseControls" aria-expanded="false">Search &amp; filter</button>
+<div id="browseControls" class="browse-controls">
+<label class="visually-hidden" for="q">Search all free items</label>
+<input id="q" type="search" placeholder="Search {len(catalog)} free items...">
+<label class="visually-hidden" for="kind">Choose a category</label>
+<select id="kind"><option value="">All kinds</option><option value="film">Movies</option><option value="music">Music</option><option value="image">Images</option><option value="book">Books</option></select>
+<button id="filterClose" class="filter-close" type="button">Show results</button>
+</div>
+<p class="sub" id="count" aria-live="polite"></p></section><section class="grid" id="grid"></section>
+<p class="more-wrap"><button id="more" class="open show-more" type="button">Show more</button></p>
 <script>
 let all=[],shown=60;
 const grid=document.getElementById('grid'),q=document.getElementById('q'),kind=document.getElementById('kind'),count=document.getElementById('count');
-function esc(t){{return (t||'').replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}
+const kindLabels={{film:'Films',music:'Music',image:'Images',book:'Books & Audiobooks'}};
+const kindIcons={{
+  film:'<svg aria-hidden="true"><use href="#icon-film"></use></svg>',
+  music:'<svg aria-hidden="true"><use href="#icon-music"></use></svg>',
+  image:'<svg aria-hidden="true"><use href="#icon-image"></use></svg>',
+  book:'<svg aria-hidden="true"><use href="#icon-book"></use></svg>'
+}};
+function esc(t){{return String(t||'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]))}}
+function licenseBadge(license) {{
+  const l = String(license || "").toLowerCase();
+  if (l.includes("cc0") || l.includes("publicdomain") || l.includes("pdm")) return ["PUBLIC DOMAIN / CC0", ""];
+  if (l === "by" || l.includes("by/") || l.includes("/by")) return ["CC BY · CREDIT REQUIRED", ""];
+  if (l.includes("by-sa")) return ["CC BY-SA · CREDIT + SHARE ALIKE", ""];
+  if (l.includes("by-nc")) return ["NON-COMMERCIAL ONLY", "warn"];
+  if (l) return [("LICENSE: " + l).toUpperCase(), ""];
+  return ["CHECK SOURCE LICENSE", "warn"];
+}}
 function filtered(){{const t=q.value.toLowerCase();return all.filter(i=>(!kind.value||i.kind===kind.value)&&(!t||(i.title+' '+(i.creator||'')).toLowerCase().includes(t)))}}
-function render(){{const f=filtered();count.textContent=f.length+' items found';grid.innerHTML=f.slice(0,shown).map(i=>'<article class="card">'+(i.thumb?'<img loading="lazy" src="'+esc(i.thumb)+'" alt="">':'<div class="noimg">🌍</div>')+'<div class="body"><span class="badge">'+esc(i.kind)+'</span><h3><a href="/item/'+i.slug+'.html">'+esc(i.title)+'</a></h3><p class="meta">'+esc(i.creator||'')+'<br>Source: '+esc(i.source)+'</p><div class="actions"><a class="open" href="/item/'+i.slug+'.html">Details</a><a class="copy" href="'+esc(i.url)+'" target="_blank" rel="noopener">Open source</a></div></div></article>').join('')}}
+function render(){{
+  const f=filtered();count.textContent=f.length+' items found';
+  grid.innerHTML=f.slice(0,shown).map(i=>{{
+    const badge=licenseBadge(i.license),label=kindLabels[i.kind]||i.kind,icon=kindIcons[i.kind]||kindIcons.image;
+    const credit=(i.creator||'Unknown creator')+' · '+i.source+' · '+badge[0];
+    const media=i.thumb
+      ? '<div class="card-media"><img loading="lazy" width="640" height="360" src="'+esc(i.thumb)+'" alt="'+esc(i.title)+'"><span class="kind-tag">'+icon+esc(label)+'</span></div>'
+      : '<div class="card-media"><div class="noimg" aria-hidden="true">'+icon+'</div><span class="kind-tag">'+icon+esc(label)+'</span></div>';
+    return '<article class="card kind-'+esc(i.kind)+'">'+media+'<div class="body">'
+      +'<span class="badge '+badge[1]+'">'+esc(label)+' · '+esc(badge[0])+'</span>'
+      +'<h3><a class="card-link" href="/item/'+esc(i.slug)+'.html">'+esc(i.title)+'</a></h3>'
+      +'<p class="meta">'+esc(i.creator||'')+(i.year?' · '+esc(i.year):'')+'<br>Source: '+esc(i.source)+'</p>'
+      +'<p class="meta credit-line">Credit: '+esc(credit)+'</p>'
+      +'<div class="actions"><a class="open" href="/item/'+esc(i.slug)+'.html">Details</a>'
+      +'<a class="copy" href="'+esc(i.url)+'" target="_blank" rel="noopener">Open source</a></div>'
+      +'</div></article>';
+  }}).join('');
+  document.getElementById('more').hidden=shown>=f.length;
+}}
 fetch('/catalog.json').then(r=>r.json()).then(d=>{{all=d;render()}});
 q.oninput=kind.onchange=()=>{{shown=60;render()}};
 document.getElementById('more').onclick=()=>{{shown+=60;render()}};
+const filterToggle=document.getElementById('filterToggle'),browseControls=document.getElementById('browseControls');
+function setFilterOpen(open){{browseControls.classList.toggle('open',open);filterToggle.setAttribute('aria-expanded',String(open));if(open)q.focus();}}
+filterToggle.addEventListener('click',()=>setFilterOpen(!browseControls.classList.contains('open')));
+document.getElementById('filterClose').addEventListener('click',()=>setFilterOpen(false));
+document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false);}});
 </script>"""
     (browse / "index.html").write_text(page(
         "Browse All Free Movies, Music, Images and Books",
@@ -254,16 +368,20 @@ document.getElementById('more').onclick=()=>{{shown+=60;render()}};
 
     # Homepage: live counts + latest items, visible without searching
     home = (DIST / "index.html").read_text(encoding="utf-8")
+    for kind_name, count in counts.items():
+        home = home.replace(
+            f'data-count="{kind_name}">…',
+            f'data-count="{kind_name}">{count} free items', 1)
     latest = "".join(card(i, "/") for i in list(reversed(catalog))[:24])
-    stats = f"""<section class="hero"><h2>Everything here is free and legal</h2>
+    stats = f"""<section class="hero stats-band"><h2>Everything here is free and legal</h2>
 <p class="sub"><strong>{len(catalog)} items</strong> and growing by 150 every day:
 <a href="/free-movies/">{counts['film']} free movies</a> ·
 <a href="/free-music/">{counts['music']} free music &amp; sound</a> ·
 <a href="/free-images/">{counts['image']} free images</a> ·
 <a href="/free-books/">{counts['book']} free books &amp; audiobooks</a></p>
-<p><a class="open" style="display:inline-block;padding:14px 26px;border-radius:12px;font-size:17px" href="/browse/">Browse all {len(catalog)} free items</a></p></section>
-<section><h2 style="text-align:center">Latest additions</h2><div class="grid">{latest}</div>
-<p style="text-align:center"><a href="/browse/">See everything →</a></p></section>"""
+<p><a class="open source-button" href="/browse/">Browse all {len(catalog)} free items</a></p></section>
+<section class="latest-section"><h2>Latest additions</h2><div class="grid">{latest}</div>
+<p class="more-wrap"><a href="/browse/">See everything →</a></p></section>"""
     if "</main>" in home:
         home = home.replace("</main>", stats + "</main>", 1)
         (DIST / "index.html").write_text(home, encoding="utf-8")

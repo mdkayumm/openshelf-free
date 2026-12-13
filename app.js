@@ -8,6 +8,14 @@ let lang = "en";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const kindIcons = {
+  film: '<svg aria-hidden="true"><use href="#icon-film"></use></svg>',
+  music: '<svg aria-hidden="true"><use href="#icon-music"></use></svg>',
+  image: '<svg aria-hidden="true"><use href="#icon-image"></use></svg>',
+  book: '<svg aria-hidden="true"><use href="#icon-book"></use></svg>',
+};
+const kindClass = (kind) => ({film:"film",music:"music",audio:"music",image:"image",book:"book",audiobook:"book"}[String(kind || "").toLowerCase()] || "image");
+
 function licenseBadge(license) {
   const l = String(license || "").toLowerCase();
   if (l.includes("cc0") || l.includes("publicdomain") || l.includes("pdm")) return ["PUBLIC DOMAIN / CC0", ""];
@@ -20,18 +28,28 @@ function licenseBadge(license) {
 
 function card(item) {
   const [badge, cls] = licenseBadge(item.license);
+  const kind = kindClass(item.kind);
+  const icon = kindIcons[kind];
   const media = item.thumb
-    ? `<img loading="lazy" src="${esc(item.thumb)}" alt="">`
-    : `<div class="noimg">${item.icon}</div>`;
+    ? `<div class="card-media"><img loading="lazy" width="640" height="360" src="${esc(item.thumb)}" alt="${esc(item.title)}"><span class="kind-tag">${icon}${esc(item.kind)}</span></div>`
+    : `<div class="card-media"><div class="noimg" aria-hidden="true">${icon}</div><span class="kind-tag">${icon}${esc(item.kind)}</span></div>`;
   const player = item.audio ? `<audio controls preload="none" src="${esc(item.audio)}"></audio>` : "";
   const attribution = item.attribution || `${item.title} — ${item.creator || "Unknown creator"} · Source: ${item.source} · License: ${badge} · ${item.url}`;
-  return `<article class="card">${media}<div class="body">
+  const pageUrl = item.pageUrl || "";
+  const titleLink = pageUrl
+    ? `<a class="card-link" href="${esc(pageUrl)}">${esc(item.title)}</a>`
+    : `<a class="card-link" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a>`;
+  const primary = pageUrl
+    ? `<a class="open" href="${esc(pageUrl)}">Details</a><a class="copy" href="${esc(item.url)}" target="_blank" rel="noopener">Open source</a>`
+    : `<a class="open" href="${esc(item.url)}" target="_blank" rel="noopener">Open source</a>`;
+  return `<article class="card kind-${kind}">${media}<div class="body">
     <span class="badge ${cls}">${esc(item.kind)} · ${esc(badge)}</span>
-    <h3>${esc(item.title)}</h3>
+    <h3>${titleLink}</h3>
     <p class="meta">${esc(item.creator || "")}${item.year ? " · " + esc(item.year) : ""}<br>Source: ${esc(item.source)}</p>
+    <p class="meta credit-line">Credit: ${esc(item.creator || "Unknown creator")} · ${esc(item.source)} · ${esc(badge)}</p>
     ${player}
     <div class="actions">
-      <a class="open" href="${esc(item.url)}" target="_blank" rel="noopener">Open source</a>
+      ${primary}
       <button class="copy" type="button" data-copy="${esc(attribution)}">Copy credit</button>
     </div></div></article>`;
 }
@@ -152,6 +170,43 @@ document.getElementById("langToggle").addEventListener("click", (e) => {
   e.target.textContent = lang === "en" ? "বাংলা" : "English";
 });
 
+const burgerEl = document.getElementById("burger");
+const mainNavEl = document.getElementById("mainNav");
+burgerEl?.addEventListener("click", () => {
+  const open = mainNavEl?.classList.toggle("open");
+  burgerEl.setAttribute("aria-expanded", String(Boolean(open)));
+});
+mainNavEl?.addEventListener("click", (e) => {
+  if (!e.target.closest("a")) return;
+  mainNavEl.classList.remove("open");
+  burgerEl?.setAttribute("aria-expanded", "false");
+});
+
+const themeToggleEl = document.getElementById("themeToggle");
+const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
+const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function syncThemeButton() {
+  if (!themeToggleEl) return;
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeToggleEl.innerHTML = dark ? sunIcon : moonIcon;
+  themeToggleEl.setAttribute("aria-pressed", String(dark));
+  themeToggleEl.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
+}
+syncThemeButton();
+themeToggleEl?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.theme = next;
+  syncThemeButton();
+});
+
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  img.classList.add("is-broken");
+  img.closest(".card-media")?.classList.add("is-broken");
+}, true);
+
 runSearch("classic");
 
 fetch("catalog.json").then(r => r.json()).then(items => {
@@ -159,8 +214,8 @@ fetch("catalog.json").then(r => r.json()).then(items => {
   if (!el || !items.length) return;
   el.innerHTML = items.slice(-24).reverse().map(i => card({
     kind: {film:"Film",music:"Music",image:"Image",book:"Audiobook"}[i.kind] || i.kind,
-    icon: "🌍", title: i.title, creator: i.creator, year: i.year,
-    license: i.license, source: i.source, url: "item/" + i.slug + ".html",
+    title: i.title, creator: i.creator, year: i.year,
+    license: i.license, source: i.source, url: i.url, pageUrl: "item/" + i.slug + ".html",
     thumb: i.thumb, attribution: i.attribution || ""
   })).join("");
 }).catch(() => {});
