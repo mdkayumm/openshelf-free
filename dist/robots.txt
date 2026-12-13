@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://openshelf-free.pages.dev/sitemap.xml

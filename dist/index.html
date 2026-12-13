@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShelf — Copyright-Free Movies, Music, Images & Books</title>
+<meta name="description" content="Search public-domain and openly licensed movies, music, images, books and audiobooks in one place. Free for everyone, with clear license badges.">
+<link rel="canonical" href="https://openshelf-free.pages.dev/">
+<meta property="og:title" content="OpenShelf — Free Movies, Music, Images & Books">
+<meta property="og:description" content="Watch, read, listen and create legally free. Public-domain and openly licensed works with clear license badges.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">🌍 OpenShelf</a>
+  <nav>
+    <a href="/free-movies/">Free Movies</a>
+    <a href="/free-music/">Free Music</a>
+    <a href="/free-images/">Free Images</a>
+    <a href="/free-books/">Free Books</a>
+  </nav>
+  <button id="langToggle" type="button">বাংলা</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow" data-en="Free for everyone · No sign-up" data-bn="সবার জন্য ফ্রি · অ্যাকাউন্ট লাগবে না">Free for everyone · No sign-up</p>
+    <h1 data-en="Watch, read, listen and create — legally free." data-bn="দেখুন, পড়ুন, শুনুন আর তৈরি করুন — বৈধভাবে ফ্রি।">Watch, read, listen and create — legally free.</h1>
+    <p class="sub" data-en="Public-domain and openly licensed movies, music, images, books and audiobooks in one search, with a clear license badge on every item." data-bn="মেয়াদ শেষ ও খোলা লাইসেন্সের সিনেমা, গান, ছবি, বই ও অডিওবই এক খোঁজে, প্রতিটির গায়ে পরিষ্কার লাইসেন্স ব্যাজসহ।">Public-domain and openly licensed movies, music, images, books and audiobooks in one search, with a clear license badge on every item.</p>
+
+    <form id="search" class="searchbox">
+      <input id="q" type="search" placeholder="Try: Dhaka, piano, Sherlock Holmes, Charlie Chaplin…" autocomplete="off">
+      <button type="submit" data-en="Search" data-bn="খুঁজুন">Search</button>
+    </form>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-type="all" type="button">All</button>
+      <button class="tab" data-type="film" type="button">🎬 Films</button>
+      <button class="tab" data-type="image" type="button">🖼️ Images</button>
+      <button class="tab" data-type="audio" type="button">🎵 Music & Sound</button>
+      <button class="tab" data-type="book" type="button">📚 Books & Audiobooks</button>
+    </div>
+    <label class="check"><input id="commercialOnly" type="checkbox" checked> <span data-en="Commercial use allowed only" data-bn="শুধু বাণিজ্যিক কাজে ব্যবহার চলবে এমন">Commercial use allowed only</span></label>
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+
+  <section id="results" class="grid" aria-live="polite"></section>
+
+  <section class="panel"><h2>Latest additions</h2><div id="latest" class="grid" style="margin:0;padding:0"></div></section>
+
+  <section id="collections" class="panel">
+    <h2 data-en="Starter collections" data-bn="শুরুর সংগ্রহ">Starter collections</h2>
+    <div class="chips">
+      <button class="chip" data-q="Charlie Chaplin" type="button">Classic comedy films</button>
+      <button class="chip" data-q="Sherlock Holmes" type="button">Sherlock Holmes</button>
+      <button class="chip" data-q="piano" type="button">Piano music</button>
+      <button class="chip" data-q="Dhaka" type="button">Dhaka images</button>
+      <button class="chip" data-q="space" type="button">Space</button>
+      <button class="chip" data-q="folk song" type="button">Folk songs</button>
+    </div>
+  </section>
+
+  <section id="licenses" class="panel">
+    <h2 data-en="How licenses work here" data-bn="এখানে লাইসেন্স যেভাবে কাজ করে">How licenses work here</h2>
+    <ul>
+      <li><strong>Public domain / CC0</strong> — no conditions. Use it for anything.</li>
+      <li><strong>CC BY</strong> — free, including commercial use. Give credit to the creator.</li>
+      <li><strong>CC BY-SA</strong> — free with credit; shared adaptations keep the same license.</li>
+      <li><strong>Check source</strong> — license not confirmed yet. Open the source page and verify before use.</li>
+    </ul>
+    <p class="note">Copyright terms differ by country. Always open the source page and verify the license before commercial use. Found a mistake? Report it and the item will be removed or corrected.</p>
+  </section>
+</main>
+
+<footer>
+  <p>OpenShelf (working name) · Built only with free tools · Sources: Internet Archive, Openverse, LibriVox</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
