@@ -1,0 +1,44 @@
+name: Daily catalog update
+on:
+  schedule:
+    - cron: "13 3 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/daily.yml"
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap code if missing
+        run: |
+          if [ ! -f scripts/catalog.py ]; then
+            curl -sL -o /tmp/code.zip "https://drive.google.com/uc?export=download&id=1T9PReDH6e3gWbkcyaU6hrCsRn0SdXp1Z"
+            unzip -oq /tmp/code.zip
+            rm -f .openshelf-test
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add new free items and rebuild site
+        run: python3 scripts/catalog.py 150
+      - name: Commit changes
+        run: |
+          git config user.name "openshelf-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Daily catalog update $(date -u +%F)"
+          git push
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            npx -y wrangler@latest pages deploy dist --project-name=openshelf-free --branch=main
+          else
+            echo "Cloudflare secrets not set yet, skipping deploy"
+          fi
