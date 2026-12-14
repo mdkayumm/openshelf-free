@@ -3,51 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="i7pwyx3gi2pTchotcq9g0TBqRTcA1dpAZpV4bzrIVSQ">
 <title>OpenShelf — Copyright-Free Movies, Music, Images & Books</title>
 <meta name="description" content="Search public-domain and openly licensed movies, music, images, books and audiobooks in one place. Free for everyone, with clear license badges.">
 <link rel="canonical" href="https://openshelf-free.pages.dev/">
 <meta property="og:title" content="OpenShelf — Free Movies, Music, Images & Books">
 <meta property="og:description" content="Watch, read, listen and create legally free. Public-domain and openly licensed works with clear license badges.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme</script>
 </head>
 <body>
+<svg class="svg-sprite" aria-hidden="true"><symbol id="icon-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></symbol><symbol id="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol><symbol id="icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 2-2 4 4"/></symbol><symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol></svg>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
-  <a class="brand" href="#">🌍 OpenShelf</a>
-  <nav>
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+    <span>OpenShelf</span>
+  </a>
+  <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+    <a href="/">Home</a>
     <a href="/free-movies/">Free Movies</a>
     <a href="/free-music/">Free Music</a>
     <a href="/free-images/">Free Images</a>
     <a href="/free-books/">Free Books</a>
+    <a href="/browse/">Browse All</a>
   </nav>
-  <button id="langToggle" type="button">বাংলা</button>
+  <div class="header-actions">
+    <button id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
+    <button id="langToggle" type="button">বাংলা</button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <p class="eyebrow" data-en="Free for everyone · No sign-up" data-bn="সবার জন্য ফ্রি · অ্যাকাউন্ট লাগবে না">Free for everyone · No sign-up</p>
     <h1 data-en="Watch, read, listen and create — legally free." data-bn="দেখুন, পড়ুন, শুনুন আর তৈরি করুন — বৈধভাবে ফ্রি।">Watch, read, listen and create — legally free.</h1>
     <p class="sub" data-en="Public-domain and openly licensed movies, music, images, books and audiobooks in one search, with a clear license badge on every item." data-bn="মেয়াদ শেষ ও খোলা লাইসেন্সের সিনেমা, গান, ছবি, বই ও অডিওবই এক খোঁজে, প্রতিটির গায়ে পরিষ্কার লাইসেন্স ব্যাজসহ।">Public-domain and openly licensed movies, music, images, books and audiobooks in one search, with a clear license badge on every item.</p>
 
-    <form id="search" class="searchbox">
+    <form id="search" class="searchbox" role="search">
+      <label class="visually-hidden" for="q">Search free items</label>
       <input id="q" type="search" placeholder="Try: Dhaka, piano, Sherlock Holmes, Charlie Chaplin…" autocomplete="off">
       <button type="submit" data-en="Search" data-bn="খুঁজুন">Search</button>
     </form>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs" role="tablist" aria-label="Search categories">
       <button class="tab active" data-type="all" type="button">All</button>
-      <button class="tab" data-type="film" type="button">🎬 Films</button>
-      <button class="tab" data-type="image" type="button">🖼️ Images</button>
-      <button class="tab" data-type="audio" type="button">🎵 Music & Sound</button>
-      <button class="tab" data-type="book" type="button">📚 Books & Audiobooks</button>
+      <button class="tab" data-type="film" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Films</button>
+      <button class="tab" data-type="image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 2-2 4 4"/></svg>Images</button>
+      <button class="tab" data-type="audio" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>Music &amp; Sound</button>
+      <button class="tab" data-type="book" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Books &amp; Audiobooks</button>
     </div>
     <label class="check"><input id="commercialOnly" type="checkbox" checked> <span data-en="Commercial use allowed only" data-bn="শুধু বাণিজ্যিক কাজে ব্যবহার চলবে এমন">Commercial use allowed only</span></label>
     <p id="status" class="status" aria-live="polite"></p>
+
+    <div class="catrow" aria-label="Browse categories">
+      <a class="catbtn" data-kind="film" href="/free-movies/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><strong>Free Movies</strong><span data-count="film">450 free items</span></a>
+      <a class="catbtn" data-kind="music" href="/free-music/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><strong>Free Music</strong><span data-count="music">450 free items</span></a>
+      <a class="catbtn" data-kind="image" href="/free-images/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 2-2 4 4"/></svg></span><strong>Free Images</strong><span data-count="image">180 free items</span></a>
+      <a class="catbtn" data-kind="book" href="/free-books/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><strong>Free Books</strong><span data-count="book">270 free items</span></a>
+    </div>
   </section>
 
   <section id="results" class="grid" aria-live="polite"></section>
 
-  <section class="panel"><h2>Latest additions</h2><div id="latest" class="grid" style="margin:0;padding:0"></div></section>
+  <section class="panel">
+    <div class="section-head"><h2>Latest additions</h2></div>
+    <div id="latest" class="grid"></div>
+  </section>
 
   <section id="collections" class="panel">
     <h2 data-en="Starter collections" data-bn="শুরুর সংগ্রহ">Starter collections</h2>
@@ -71,161 +98,192 @@
     </ul>
     <p class="note">Copyright terms differ by country. Always open the source page and verify the license before commercial use. Found a mistake? Report it and the item will be removed or corrected.</p>
   </section>
-<section class="hero"><h2>Everything here is free and legal</h2>
-<p class="sub"><strong>1200 items</strong> and growing by 150 every day:
-<a href="/free-movies/">400 free movies</a> ·
-<a href="/free-music/">400 free music &amp; sound</a> ·
-<a href="/free-images/">160 free images</a> ·
-<a href="/free-books/">240 free books &amp; audiobooks</a></p>
-<p><a class="open" style="display:inline-block;padding:14px 26px;border-radius:12px;font-size:17px" href="/browse/">Browse all 1200 free items</a></p></section>
-<section><h2 style="text-align:center">Latest additions</h2><div class="grid"><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/ll-q143-epo-lepticed7-historie-8556f06e.html">LL-Q143 (epo)-Lepticed7-historie</a></h3>
-<p class="meta">Speaker: Lepticed7 Recorder: Lepticed7<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/ll-q143-epo-lepticed7-historie-8556f06e.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=79359359" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · Public domain / CC0</span>
-<h3><a href="/item/ll-q1860-eng-samuel-muldoon-muldoonsamuel55-history-c109670e.html">LL-Q1860 (eng)-Samuel Muldoon (Muldoonsamuel55)-history</a></h3>
-<p class="meta">Speaker: Samuel Muldoon Recorder: Muldoonsamuel55<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/ll-q1860-eng-samuel-muldoon-muldoonsamuel55-history-c109670e.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=149271921" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/history-of-sal-city-audio-article-on-arabic-wikipedia-narrat-39839304.html">History of Salé City Audio article on Arabic Wikipedia, narrated by Yassine Ettysir</a></h3>
-<p class="meta">Speaker: Unknown authorUnknown author Authors of the article<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/history-of-sal-city-audio-article-on-arabic-wikipedia-narrat-39839304.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=166208704" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/wikipedia-history-of-the-state-of-israel-historical-backgrou-431afb16.html">Wikipedia - History of the State of Israel - Historical background</a></h3>
-<p class="meta">The original uploader was Jacob J. Walker at English Wikipedia.<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/wikipedia-history-of-the-state-of-israel-historical-backgrou-431afb16.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=18706645" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/michael-east-the-nine-muses-clio-the-muse-of-history-fancy-a-7a4a4228.html">Michael East - The Nine Muses - Clio, the Muse of History, Fancy a3, No.9 from the Seventh Set of Bookes (1638)</a></h3>
-<p class="meta">Phillipwserna<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/michael-east-the-nine-muses-clio-the-muse-of-history-fancy-a-7a4a4228.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=106155476" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/en-history-article-200491e4.html">En-History-article</a></h3>
-<p class="meta">Speaker: Cardboard Moose Authors of the article<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/en-history-article-200491e4.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=170579351" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/nl-historie-8cd7b8e5.html">Nl-historie</a></h3>
-<p class="meta">Marcel coenders<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/nl-historie-8cd7b8e5.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=29456571" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · Public domain / CC0</span>
-<h3><a href="/item/ll-q1860-eng-grendelkhan-history-75542808.html">LL-Q1860 (eng)-Grendelkhan-history</a></h3>
-<p class="meta">Speaker: Grendelkhan Recorder: Grendelkhan<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/ll-q1860-eng-grendelkhan-history-75542808.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=146547650" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/history-of-the-world-59908506.html">History of the world</a></h3>
-<p class="meta">Speaker: Willmcw History of the world<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/history-of-the-world-59908506.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=2750115" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/ross-anderson-on-the-history-of-malware-2010-53a5c472.html">Ross Anderson on the history of Malware (2010)</a></h3>
-<p class="meta">Maximilian Schönherr<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/ross-anderson-on-the-history-of-malware-2010-53a5c472.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=114438606" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/en-history-of-russia-intro-3ab37a4b.html">En-History of Russia (intro)</a></h3>
-<p class="meta">Speaker: AKA_MBG Authors of the article<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/en-history-of-russia-intro-3ab37a4b.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=18736217" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/wikipedia-history-of-saudi-arabia-da230cc8.html">Wikipedia - History of Saudi Arabia</a></h3>
-<p class="meta">Pordaria at en.wikipedia<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/wikipedia-history-of-saudi-arabia-da230cc8.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=16613663" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<section class="hero stats-band"><h2>Everything here is free and legal</h2>
+<p class="sub"><strong>1350 items</strong> and growing by 150 every day:
+<a href="/free-movies/">450 free movies</a> ·
+<a href="/free-music/">450 free music &amp; sound</a> ·
+<a href="/free-images/">180 free images</a> ·
+<a href="/free-books/">270 free books &amp; audiobooks</a></p>
+<p><a class="open source-button" href="/browse/">Browse all 1350 free items</a></p></section>
+<section class="latest-section"><h2>Latest additions</h2><div class="grid"><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY · credit required</span>
-<h3><a href="/item/history-repeats-instrumental-999a4522.html">History Repeats (Instrumental)</a></h3>
-<p class="meta">Josh Woodward (Instrumental Versions)<br>Source: Openverse / jamendo</p>
-<div class="actions"><a class="open" href="/item/history-repeats-instrumental-999a4522.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/625681" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
-<span class="badge">Music · Public domain / CC0</span>
-<h3><a href="/item/ll-q1860-eng-wodencafe-history-4c408142.html">LL-Q1860 (eng)-Wodencafe-history</a></h3>
-<p class="meta">Speaker: Wodencafe Recorder: Wodencafe<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/ll-q1860-eng-wodencafe-history-4c408142.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=143576451" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<h3><a class="card-link" href="/item/urheilukilpailut-yleisurheilu-yleis-huutaa-large-supportive--db2af4f1.html">Urheilukilpailut, yleisurheilu, yleisö huutaa / Large, supportive, cheering crowd, sports competition, athletics, women&#x27;s javelin, winning performance, audience, enormous shouting in the stadium, some horns</a></h3>
+<p class="meta">YleArkisto<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: YleArkisto · Openverse / freesound · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/urheilukilpailut-yleisurheilu-yleis-huutaa-large-supportive--db2af4f1.html">Details</a>
+<a class="copy" href="https://freesound.org/people/YleArkisto/sounds/316717" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY · credit required</span>
-<h3><a href="/item/cs-historie-6543048b.html">Cs-historie</a></h3>
-<p class="meta">Veronika Daňková, Vion Nicolas<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/cs-historie-6543048b.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=3038596" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<h3><a class="card-link" href="/item/distant-sports-car-night-city-accelerates-quickly-8d68f94e.html">distant sports car night city accelerates quickly</a></h3>
+<p class="meta">Garuda1982<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: Garuda1982 · Openverse / freesound · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/distant-sports-car-night-city-accelerates-quickly-8d68f94e.html">Details</a>
+<a class="copy" href="https://freesound.org/people/Garuda1982/sounds/638670" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/wikipedia-history-of-the-middle-east-4e554362.html">Wikipedia - History of the Middle East</a></h3>
-<p class="meta">Pordaria at English Wikipedia<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/wikipedia-history-of-the-middle-east-4e554362.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=6582293" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<h3><a class="card-link" href="/item/ll-q1860-eng-nattes-chat-sport-755c10e5.html">LL-Q1860 (eng)-Nattes à chat-sport</a></h3>
+<p class="meta">Speaker: Nattes à chat Recorder: Nattes à chat<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Speaker: Nattes à chat Recorder: Nattes à chat · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/ll-q1860-eng-nattes-chat-sport-755c10e5.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=73937845" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/wikipedia-history-of-syria-fa426b6e.html">Wikipedia - History of Syria</a></h3>
-<p class="meta">Pordaria at en.wikipedia<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/wikipedia-history-of-syria-fa426b6e.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=16614280" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<h3><a class="card-link" href="/item/ll-q1860-eng-vealhurl-sports-24a981f4.html">LL-Q1860 (eng)-Vealhurl-sports</a></h3>
+<p class="meta">Speaker: Vealhurl Recorder: Vealhurl<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Speaker: Vealhurl Recorder: Vealhurl · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/ll-q1860-eng-vealhurl-sports-24a981f4.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=118145954" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/mgb-sports-car-wav-e88798d0.html">MGB Sports Car.wav</a></h3>
+<p class="meta">fatboy94<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: fatboy94 · Openverse / freesound · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/mgb-sports-car-wav-e88798d0.html">Details</a>
+<a class="copy" href="https://freesound.org/people/fatboy94/sounds/535812" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/de-historie-58e3d12c.html">De-Historie</a></h3>
-<p class="meta">Jeuwre<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/de-historie-58e3d12c.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=61969039" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<h3><a class="card-link" href="/item/de-sporte-b0f92eb8.html">De-Sporte</a></h3>
+<p class="meta">Edward Montgomery Harrington<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Edward Montgomery Harrington · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/de-sporte-b0f92eb8.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=3936897" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/en-us-history-ab0f5dbd.html">En-us-history</a></h3>
+<h3><a class="card-link" href="/item/it-pesca-sport-a1fbbe3f.html">It-pesca (sport)</a></h3>
+<p class="meta">Accurimbono<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Accurimbono · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/it-pesca-sport-a1fbbe3f.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=18974045" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · CC BY-SA · credit + share alike</span>
+<h3><a class="card-link" href="/item/audi-sport-quattro-s1-1985-5689c266.html">Audi Sport Quattro S1 (1985)</a></h3>
+<p class="meta">Edvvc<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Edvvc · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/audi-sport-quattro-s1-1985-5689c266.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=7737646" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · CC BY-SA · credit + share alike</span>
+<h3><a class="card-link" href="/item/pl-sport-1c9daa2e.html">Pl-sport</a></h3>
+<p class="meta">user Equadus (inactive global account)<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: user Equadus (inactive global account) · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/pl-sport-1c9daa2e.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=48950063" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/jm-amb-int-crowd-sport-01-booing-wav-2f1b34c7.html">JM_AMB_INT_Crowd Sport 01 - Booing.wav</a></h3>
+<p class="meta">Julien Matthey<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: Julien Matthey · Openverse / freesound · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/jm-amb-int-crowd-sport-01-booing-wav-2f1b34c7.html">Details</a>
+<a class="copy" href="https://freesound.org/people/Julien%20Matthey/sounds/557189" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · CC BY-SA · credit + share alike</span>
+<h3><a class="card-link" href="/item/en-us-sport-e0dd8b6e.html">En-us-sport</a></h3>
 <p class="meta">Dvortygirl<br>Source: Openverse / wikimedia_audio</p>
-<div class="actions"><a class="open" href="/item/en-us-history-ab0f5dbd.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=862187" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><div class="noimg">🎵</div><div class="body">
+<p class="meta credit-line">Credit: Dvortygirl · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/en-us-sport-e0dd8b6e.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=1780392" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
 <span class="badge">Music · CC BY · credit required</span>
-<h3><a href="/item/history-repeats-28ae22db.html">History Repeats</a></h3>
-<p class="meta">Josh Woodward<br>Source: Openverse / jamendo</p>
-<div class="actions"><a class="open" href="/item/history-repeats-28ae22db.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/162034" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><img loading="lazy" src="https://api.openverse.org/v1/images/b42316da-0b54-48a9-8bb3-fe897d8f278c/thumb/" alt=""><div class="body">
+<h3><a class="card-link" href="/item/urheilukilpailut-yleisurheilu-yleis-vihelt-large-crowd-whist-584668d4.html">Urheilukilpailut, yleisurheilu, yleisö viheltää / Large crowd whistling, sports competition, athletics, audience, whistle, disappointed shouting</a></h3>
+<p class="meta">YleArkisto<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: YleArkisto · Openverse / freesound · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/urheilukilpailut-yleisurheilu-yleis-vihelt-large-crowd-whist-584668d4.html">Details</a>
+<a class="copy" href="https://freesound.org/people/YleArkisto/sounds/316716" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/cricket-sport-320df6a8.html">Cricket (Sport)</a></h3>
+<p class="meta">OroborosNZ<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: OroborosNZ · Openverse / freesound · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/cricket-sport-320df6a8.html">Details</a>
+<a class="copy" href="https://freesound.org/people/OroborosNZ/sounds/141250" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · CC BY · credit required</span>
+<h3><a class="card-link" href="/item/fr-sport-d8abc874.html">Fr-sport</a></h3>
+<p class="meta">Vion Nicolas<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Vion Nicolas · Openverse / wikimedia_audio · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/fr-sport-d8abc874.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=3045147" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/acceleration-of-a-sports-car-engine-like-ferrari-or-lamborgh-0454b7c5.html">Acceleration of a Sports Car Engine like Ferrari or Lamborghini or Porsche</a></h3>
+<p class="meta">florianreichelt<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: florianreichelt · Openverse / freesound · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/acceleration-of-a-sports-car-engine-like-ferrari-or-lamborgh-0454b7c5.html">Details</a>
+<a class="copy" href="https://freesound.org/people/florianreichelt/sounds/457560" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/running-in-sports-hall-wav-1bc89bd7.html">Running in sports hall.WAV</a></h3>
+<p class="meta">14FPanskaBubik_Lukas<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: 14FPanskaBubik_Lukas · Openverse / freesound · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/running-in-sports-hall-wav-1bc89bd7.html">Details</a>
+<a class="copy" href="https://freesound.org/people/14FPanskaBubik_Lukas/sounds/418544" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · CC BY-SA · credit + share alike</span>
+<h3><a class="card-link" href="/item/de-sport-ebf90296.html">De-Sport</a></h3>
+<p class="meta">Edward Montgomery Harrington<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Edward Montgomery Harrington · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/de-sport-ebf90296.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=3936894" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · CC BY-SA · credit + share alike</span>
+<h3><a class="card-link" href="/item/bugatti-veyron-grand-sport-c9613621.html">Bugatti Veyron Grand Sport</a></h3>
+<p class="meta">Edvvc<br>Source: Openverse / wikimedia_audio</p>
+<p class="meta credit-line">Credit: Edvvc · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
+<div class="actions"><a class="open" href="/item/bugatti-veyron-grand-sport-c9613621.html">Details</a>
+<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=7578779" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/car-engine-maserati-granturismo-switch-to-sport-mode-and-lau-8ceb4ec2.html">Car Engine: Maserati GranTurismo Switch to Sport Mode and Launch</a></h3>
+<p class="meta">myeclecticself<br>Source: Openverse / freesound</p>
+<p class="meta credit-line">Credit: myeclecticself · Openverse / freesound · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/car-engine-maserati-granturismo-switch-to-sport-mode-and-lau-8ceb4ec2.html">Details</a>
+<a class="copy" href="https://freesound.org/people/myeclecticself/sounds/585215" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
+<span class="badge">Music · License: BY-ND</span>
+<h3><a class="card-link" href="/item/sporting-rhymes-dc11e39d.html">Sporting Rhymes</a></h3>
+<p class="meta">Rosko<br>Source: Openverse / jamendo</p>
+<p class="meta credit-line">Credit: Rosko · Openverse / jamendo · License: BY-ND</p>
+<div class="actions"><a class="open" href="/item/sporting-rhymes-dc11e39d.html">Details</a>
+<a class="copy" href="https://www.jamendo.com/track/33286" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/f738b9d6-d8cb-4151-8278-a14192517849/thumb/" alt="RDECOM&#x27;s Advanced Chemistry Laboratory is on the forefront of science"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
 <span class="badge">Images · CC BY · credit required</span>
-<h3><a href="/item/dance-dc4fdc3d.html">Dance</a></h3>
-<p class="meta">albert.izquierdo<br>Source: Openverse / flickr</p>
-<div class="actions"><a class="open" href="/item/dance-dc4fdc3d.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/118413114@N04/15267285225" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><img loading="lazy" src="https://api.openverse.org/v1/images/312b5efc-f364-4986-8878-90de6fb76291/thumb/" alt=""><div class="body">
+<h3><a class="card-link" href="/item/rdecom-s-advanced-chemistry-laboratory-is-on-the-forefront-o-d8569cee.html">RDECOM&#x27;s Advanced Chemistry Laboratory is on the forefront of science</a></h3>
+<p class="meta">U.S. Army Combat Capabilities Development Command<br>Source: Openverse / flickr</p>
+<p class="meta credit-line">Credit: U.S. Army Combat Capabilities Development Command · Openverse / flickr · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/rdecom-s-advanced-chemistry-laboratory-is-on-the-forefront-o-d8569cee.html">Details</a>
+<a class="copy" href="https://www.flickr.com/photos/34402227@N03/6990209646" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/ec6e1fcd-9bf4-4922-8413-b2d07fe9c5d8/thumb/" alt="RDECOM&#x27;s Advanced Chemistry Laboratory is on the forefront of science"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
 <span class="badge">Images · CC BY · credit required</span>
-<h3><a href="/item/mariam-turkmenbaieva-masterclass-at-cherkassy-dance-center-39351e70.html">Mariam Turkmenbaieva&#x27; masterclass at Cherkassy Dance Center</a></h3>
-<p class="meta">be creator<br>Source: Openverse / flickr</p>
-<div class="actions"><a class="open" href="/item/mariam-turkmenbaieva-masterclass-at-cherkassy-dance-center-39351e70.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/119678691@N02/13079958754" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><img loading="lazy" src="https://api.openverse.org/v1/images/a122f4bc-0364-4d5e-bab4-7d57cc9b82ca/thumb/" alt=""><div class="body">
-<span class="badge">Images · License: BY-ND</span>
-<h3><a href="/item/isabel-at-dance-29f2ee9e.html">Isabel at dance</a></h3>
-<p class="meta">mia3mom<br>Source: Openverse / flickr</p>
-<div class="actions"><a class="open" href="/item/isabel-at-dance-29f2ee9e.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/81316471@N00/322282353" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card"><img loading="lazy" src="https://api.openverse.org/v1/images/cda99660-7e34-4f50-85bb-f6401066938e/thumb/" alt=""><div class="body">
-<span class="badge">Images · CC BY-SA · credit + share alike</span>
-<h3><a href="/item/dance-3609f6bb.html">Dance</a></h3>
-<p class="meta">charlesdyer<br>Source: Openverse / flickr</p>
-<div class="actions"><a class="open" href="/item/dance-3609f6bb.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/17809872@N00/3975679408" target="_blank" rel="noopener">Open source</a></div>
+<h3><a class="card-link" href="/item/rdecom-s-advanced-chemistry-laboratory-is-on-the-forefront-o-3c94c168.html">RDECOM&#x27;s Advanced Chemistry Laboratory is on the forefront of science</a></h3>
+<p class="meta">U.S. Army Combat Capabilities Development Command<br>Source: Openverse / flickr</p>
+<p class="meta credit-line">Credit: U.S. Army Combat Capabilities Development Command · Openverse / flickr · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/rdecom-s-advanced-chemistry-laboratory-is-on-the-forefront-o-3c94c168.html">Details</a>
+<a class="copy" href="https://www.flickr.com/photos/34402227@N03/7136294865" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/c7c6b5dd-638d-4ded-b568-655322cc5d88/thumb/" alt="Rocket Science"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
+<span class="badge">Images · CC BY · credit required</span>
+<h3><a class="card-link" href="/item/rocket-science-3a0acaae.html">Rocket Science</a></h3>
+<p class="meta">The Puzzler<br>Source: Openverse / flickr</p>
+<p class="meta credit-line">Credit: The Puzzler · Openverse / flickr · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/rocket-science-3a0acaae.html">Details</a>
+<a class="copy" href="https://www.flickr.com/photos/45188029@N07/6666747055" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/f8aa5ae6-75c6-4927-9caa-5c992a9dd62f/thumb/" alt="A Touch of Science"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
+<span class="badge">Images · CC BY · credit required</span>
+<h3><a class="card-link" href="/item/a-touch-of-science-bd42f7e0.html">A Touch of Science</a></h3>
+<p class="meta">Mars P.<br>Source: Openverse / flickr</p>
+<p class="meta credit-line">Credit: Mars P. · Openverse / flickr · CC BY · credit required</p>
+<div class="actions"><a class="open" href="/item/a-touch-of-science-bd42f7e0.html">Details</a>
+<a class="copy" href="https://www.flickr.com/photos/76981050@N00/4257968097" target="_blank" rel="noopener">Open source</a></div>
 </div></article></div>
-<p style="text-align:center"><a href="/browse/">See everything →</a></p></section></main>
+<p class="more-wrap"><a href="/browse/">See everything →</a></p></section></main>
 
 <footer>
+  <nav aria-label="Footer navigation">
+    <a href="/free-movies/">Free Movies</a>
+    <a href="/free-music/">Free Music</a>
+    <a href="/free-images/">Free Images</a>
+    <a href="/free-books/">Free Books</a>
+    <a href="/browse/">Browse All</a>
+  </nav>
   <p>OpenShelf (working name) · Built only with free tools · Sources: Internet Archive, Openverse, LibriVox</p>
 </footer>
 <script src="app.js"></script>
