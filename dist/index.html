@@ -10,6 +10,11 @@
 <meta property="og:title" content="OpenShelf — Free Movies, Music, Images & Books">
 <meta property="og:description" content="Watch, read, listen and create legally free. Public-domain and openly licensed works with clear license badges.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://openshelf-free.pages.dev/">
+<meta property="og:image" content="https://openshelf-free.pages.dev/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OpenShelf","url":"https://openshelf-free.pages.dev/","description":"Public-domain and openly licensed movies, music, images, books and audiobooks in one place.","inLanguage":["en","bn"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +36,7 @@
     <a href="/free-images/">Free Images</a>
     <a href="/free-books/">Free Books</a>
     <a href="/browse/">Browse All</a>
+    <a href="/collections/">Collections</a>
   </nav>
   <div class="header-actions">
     <button id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
@@ -62,29 +68,25 @@
     <p id="status" class="status" aria-live="polite"></p>
 
     <div class="catrow" aria-label="Browse categories">
-      <a class="catbtn" data-kind="film" href="/free-movies/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><strong>Free Movies</strong><span data-count="film">900 free items</span></a>
-      <a class="catbtn" data-kind="music" href="/free-music/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><strong>Free Music</strong><span data-count="music">900 free items</span></a>
-      <a class="catbtn" data-kind="image" href="/free-images/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 2-2 4 4"/></svg></span><strong>Free Images</strong><span data-count="image">360 free items</span></a>
-      <a class="catbtn" data-kind="book" href="/free-books/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><strong>Free Books</strong><span data-count="book">540 free items</span></a>
+      <a class="catbtn" data-kind="film" href="/free-movies/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><strong>Free Movies</strong><span data-count="film">810 free items</span></a>
+      <a class="catbtn" data-kind="music" href="/free-music/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span><strong>Free Music</strong><span data-count="music">736 free items</span></a>
+      <a class="catbtn" data-kind="image" href="/free-images/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 2-2 4 4"/></svg></span><strong>Free Images</strong><span data-count="image">287 free items</span></a>
+      <a class="catbtn" data-kind="book" href="/free-books/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><strong>Free Books</strong><span data-count="book">505 free items</span></a>
     </div>
   </section>
 
   <section id="results" class="grid" aria-live="polite"></section>
 
-  <section class="panel">
-    <div class="section-head"><h2>Latest additions</h2></div>
-    <div id="latest" class="grid"></div>
-  </section>
-
   <section id="collections" class="panel">
     <h2 data-en="Starter collections" data-bn="শুরুর সংগ্রহ">Starter collections</h2>
     <div class="chips">
-      <button class="chip" data-q="Charlie Chaplin" type="button">Classic comedy films</button>
-      <button class="chip" data-q="Sherlock Holmes" type="button">Sherlock Holmes</button>
-      <button class="chip" data-q="piano" type="button">Piano music</button>
-      <button class="chip" data-q="Dhaka" type="button">Dhaka images</button>
-      <button class="chip" data-q="space" type="button">Space</button>
-      <button class="chip" data-q="folk song" type="button">Folk songs</button>
+      <a class="chip" href="/collections/classic-movies/">Classic movies</a>
+      <a class="chip" href="/collections/music-for-videos/">Music for videos</a>
+      <a class="chip" href="/collections/free-images-for-design/">Images for design</a>
+      <a class="chip" href="/collections/sherlock-holmes/">Sherlock Holmes</a>
+      <a class="chip" href="/collections/space-and-science/">Space and science</a>
+      <a class="chip" href="/collections/classic-comedy/">Classic Comedy</a>
+      <a class="chip" href="/collections/">All collections</a>
     </div>
   </section>
 
@@ -96,183 +98,183 @@
       <li><strong>CC BY-SA</strong> — free with credit; shared adaptations keep the same license.</li>
       <li><strong>Check source</strong> — license not confirmed yet. Open the source page and verify before use.</li>
     </ul>
-    <p class="note">Copyright terms differ by country. Always open the source page and verify the license before commercial use. Found a mistake? Report it and the item will be removed or corrected.</p>
+    <p class="note">Copyright terms differ by country. Always open the source page and verify the license before commercial use. <a href="/contact/">Report a mistake</a> and the item will be checked, corrected or removed.</p>
   </section>
-<section class="hero stats-band"><h2>Everything here is free and legal</h2>
-<p class="sub"><strong>2700 items</strong> and growing by 150 every day:
-<a href="/free-movies/">900 free movies</a> ·
-<a href="/free-music/">900 free music &amp; sound</a> ·
-<a href="/free-images/">360 free images</a> ·
-<a href="/free-books/">540 free books &amp; audiobooks</a></p>
-<p><a class="open source-button" href="/browse/">Browse all 2700 free items</a></p></section>
-<section class="latest-section"><h2>Latest additions</h2><div class="grid"><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/ll-q1860-eng-nattes-chat-travel-adee1af3.html">LL-Q1860 (eng)-Nattes à chat-travel</a></h3>
-<p class="meta">Speaker: Nattes à chat Recorder: Nattes à chat<br>Source: Openverse / wikimedia_audio</p>
-<p class="meta credit-line">Credit: Speaker: Nattes à chat Recorder: Nattes à chat · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/ll-q1860-eng-nattes-chat-travel-adee1af3.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=73939046" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · License: BY-ND</span>
-<h3><a class="card-link" href="/item/gem-reflection-string-traveller-abc3ec0f.html">Gem Reflection - String Traveller</a></h3>
-<p class="meta">Tunguska Electronic Music Society<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Tunguska Electronic Music Society · Openverse / jamendo · License: BY-ND</p>
-<div class="actions"><a class="open" href="/item/gem-reflection-string-traveller-abc3ec0f.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/1220069" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · Public domain / CC0</span>
-<h3><a class="card-link" href="/item/train-travelling-quietly-recorded-on-the-train-4365e20b.html">Train travelling quietly (recorded on the train)</a></h3>
-<p class="meta">avakas<br>Source: Openverse / freesound</p>
-<p class="meta credit-line">Credit: avakas · Openverse / freesound · Public domain / CC0</p>
-<div class="actions"><a class="open" href="/item/train-travelling-quietly-recorded-on-the-train-4365e20b.html">Details</a>
-<a class="copy" href="https://freesound.org/people/avakas/sounds/197123" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · Public domain / CC0</span>
-<h3><a class="card-link" href="/item/opening-a-map-for-traveling-streets-hiking-1-09bf972b.html">Opening a map for traveling/streets/hiking - 1</a></h3>
-<p class="meta">florianreichelt<br>Source: Openverse / freesound</p>
-<p class="meta credit-line">Credit: florianreichelt · Openverse / freesound · Public domain / CC0</p>
-<div class="actions"><a class="open" href="/item/opening-a-map-for-traveling-streets-hiking-1-09bf972b.html">Details</a>
-<a class="copy" href="https://freesound.org/people/florianreichelt/sounds/405608" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/ll-q1860-eng-back-ache-travel-e259f623.html">LL-Q1860 (eng)-Back ache-travel</a></h3>
-<p class="meta">Speaker: Back ache Recorder: Back ache<br>Source: Openverse / wikimedia_audio</p>
-<p class="meta credit-line">Credit: Speaker: Back ache Recorder: Back ache · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/ll-q1860-eng-back-ache-travel-e259f623.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=79897558" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/poizon-12min31-frakture-mentale-the-beak-in-the-travel-c5811a08.html">) Poizon 12min31 (FRAKTURE MENTALE The beak in the travel)</a></h3>
-<p class="meta">Frakture Mentale<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Frakture Mentale · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/poizon-12min31-frakture-mentale-the-beak-in-the-travel-c5811a08.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/516539" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/arkansas-traveler-e0053502.html">Arkansas Traveler</a></h3>
-<p class="meta">CambridgeBayWeather<br>Source: Openverse / wikimedia_audio</p>
-<p class="meta credit-line">Credit: CambridgeBayWeather · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/arkansas-traveler-e0053502.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=6379041" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/traveller-ii-64b335da.html">Traveller II</a></h3>
-<p class="meta">Victor Stellar<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Victor Stellar · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/traveller-ii-64b335da.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/243703" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/transition-3min38-frakture-mentale-the-beak-in-the-travel-2f574bcf.html">) Transition 3min38 (FRAKTURE MENTALE The beak in the travel)</a></h3>
-<p class="meta">Frakture Mentale<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Frakture Mentale · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/transition-3min38-frakture-mentale-the-beak-in-the-travel-2f574bcf.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/516531" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/en-us-travelling-5abed3b6.html">En-us-travelling</a></h3>
-<p class="meta">Dvortygirl<br>Source: Openverse / wikimedia_audio</p>
-<p class="meta credit-line">Credit: Dvortygirl · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/en-us-travelling-5abed3b6.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=2100865" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/space-travel-cefe2428.html">Space Travel</a></h3>
-<p class="meta">Marcello Morgese<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Marcello Morgese · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/space-travel-cefe2428.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/1061078" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/en-us-traveller-e0fa468a.html">En-us-traveller</a></h3>
-<p class="meta">TreeMama<br>Source: Openverse / wikimedia_audio</p>
-<p class="meta credit-line">Credit: TreeMama · Openverse / wikimedia_audio · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/en-us-traveller-e0fa468a.html">Details</a>
-<a class="copy" href="https://commons.wikimedia.org/w/index.php?curid=2707623" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · License: BY-ND</span>
-<h3><a class="card-link" href="/item/electro-nick-for-those-who-like-traveling-staying-home-f464fd06.html">Electro-Nick - For Those Who Like Traveling Staying Home</a></h3>
-<p class="meta">Tunguska Electronic Music Society<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Tunguska Electronic Music Society · Openverse / jamendo · License: BY-ND</p>
-<div class="actions"><a class="open" href="/item/electro-nick-for-those-who-like-traveling-staying-home-f464fd06.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/560876" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/rush-9min41-frakture-mentale-the-beak-in-the-travel-bfbd4ff2.html">) Rush 9min41 (FRAKTURE MENTALE The beak in the travel)</a></h3>
-<p class="meta">Frakture Mentale<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Frakture Mentale · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/rush-9min41-frakture-mentale-the-beak-in-the-travel-bfbd4ff2.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/516519" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY · credit required</span>
-<h3><a class="card-link" href="/item/train-travelling-between-carriages-a-wav-706e044c.html">Train, Travelling Between Carriages, A.wav</a></h3>
-<p class="meta">InspectorJ<br>Source: Openverse / freesound</p>
-<p class="meta credit-line">Credit: InspectorJ · Openverse / freesound · CC BY · credit required</p>
-<div class="actions"><a class="open" href="/item/train-travelling-between-carriages-a-wav-706e044c.html">Details</a>
-<a class="copy" href="https://freesound.org/people/InspectorJ/sounds/403093" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · License: BY-ND</span>
-<h3><a class="card-link" href="/item/travelling-in-china-16b88adc.html">Travelling in China</a></h3>
-<p class="meta">Soulful-Cafe<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Soulful-Cafe · Openverse / jamendo · License: BY-ND</p>
-<div class="actions"><a class="open" href="/item/travelling-in-china-16b88adc.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/1353289" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/08-ferlinka-travelling-nossas-can-es-our-songs2-7572be08.html">08 - Ferlinka - Travelling - Nossas Canções (Our songs2)</a></h3>
-<p class="meta">ferlinka<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: ferlinka · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/08-ferlinka-travelling-nossas-can-es-our-songs2-7572be08.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/1406757" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · License: SAMPLING+</span>
-<h3><a class="card-link" href="/item/travel-3107cf99.html">Travel</a></h3>
-<p class="meta">Outsider<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: Outsider · Openverse / jamendo · License: SAMPLING+</p>
-<div class="actions"><a class="open" href="/item/travel-3107cf99.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/42305" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY-SA · credit + share alike</span>
-<h3><a class="card-link" href="/item/01-ferlinka-travelling-nossas-can-es-our-songs2-df3e95c8.html">01 - Ferlinka - Travelling - Nossas Canções (Our Songs2)</a></h3>
-<p class="meta">ferlinka<br>Source: Openverse / jamendo</p>
-<p class="meta credit-line">Credit: ferlinka · Openverse / jamendo · CC BY-SA · credit + share alike</p>
-<div class="actions"><a class="open" href="/item/01-ferlinka-travelling-nossas-can-es-our-songs2-df3e95c8.html">Details</a>
-<a class="copy" href="https://www.jamendo.com/track/1406748" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-music"><div class="card-media"><div class="noimg" aria-hidden="true"><svg aria-hidden="true"><use href="#icon-music"></use></svg></div><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-music"></use></svg>Music</span></div><div class="body">
-<span class="badge">Music · CC BY · credit required</span>
-<h3><a class="card-link" href="/item/car-travel-accident-mp3-7d03fb1a.html">Car travel Accident.mp3</a></h3>
-<p class="meta">WaveAdventurer<br>Source: Openverse / freesound</p>
-<p class="meta credit-line">Credit: WaveAdventurer · Openverse / freesound · CC BY · credit required</p>
-<div class="actions"><a class="open" href="/item/car-travel-accident-mp3-7d03fb1a.html">Details</a>
-<a class="copy" href="https://freesound.org/people/WaveAdventurer/sounds/96345" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/fcb91283-48a0-4c84-b8e0-213c32115e9b/thumb/" alt="Food Station"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
-<span class="badge">Images · CC BY · credit required</span>
-<h3><a class="card-link" href="/item/food-station-b12e34ec.html">Food Station</a></h3>
-<p class="meta">Tracy Hunter<br>Source: Openverse / flickr</p>
-<p class="meta credit-line">Credit: Tracy Hunter · Openverse / flickr · CC BY · credit required</p>
-<div class="actions"><a class="open" href="/item/food-station-b12e34ec.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/11121785@N00/144855804" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/9fa8c9d4-d3a3-4bfd-9519-35c70d314f74/thumb/" alt="food"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
-<span class="badge">Images · CC BY · credit required</span>
-<h3><a class="card-link" href="/item/food-74bdec5b.html">food</a></h3>
-<p class="meta">rmhoornweg<br>Source: Openverse / flickr</p>
-<p class="meta credit-line">Credit: rmhoornweg · Openverse / flickr · CC BY · credit required</p>
-<div class="actions"><a class="open" href="/item/food-74bdec5b.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/36858273@N06/3990274195" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/d097fa91-92d6-4cd1-a557-d4970b98608e/thumb/" alt="Food"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
-<span class="badge">Images · CC BY · credit required</span>
-<h3><a class="card-link" href="/item/food-6f54671a.html">Food</a></h3>
-<p class="meta">coolmikeol<br>Source: Openverse / flickr</p>
-<p class="meta credit-line">Credit: coolmikeol · Openverse / flickr · CC BY · credit required</p>
-<div class="actions"><a class="open" href="/item/food-6f54671a.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/44094498@N03/6632186251" target="_blank" rel="noopener">Open source</a></div>
-</div></article><article class="card kind-image"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://api.openverse.org/v1/images/e2b401b3-3e35-48ac-946b-4589bed3fa19/thumb/" alt="Food"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-image"></use></svg>Images</span></div><div class="body">
-<span class="badge">Images · CC BY · credit required</span>
-<h3><a class="card-link" href="/item/food-b8cce46c.html">Food</a></h3>
-<p class="meta">Mulberry24<br>Source: Openverse / flickr</p>
-<p class="meta credit-line">Credit: Mulberry24 · Openverse / flickr · CC BY · credit required</p>
-<div class="actions"><a class="open" href="/item/food-b8cce46c.html">Details</a>
-<a class="copy" href="https://www.flickr.com/photos/35043861@N08/6184351917" target="_blank" rel="noopener">Open source</a></div>
+<section class="hero stats-band"><h2>Free to explore, with the license shown clearly</h2>
+<p class="sub"><strong>2338 items</strong> with new items added every day:
+<a href="/free-movies/">810 free movies</a> ·
+<a href="/free-music/">736 free music &amp; sound</a> ·
+<a href="/free-images/">287 free images</a> ·
+<a href="/free-books/">505 free books &amp; audiobooks</a></p>
+<p><a class="open source-button" href="/browse/">Browse all 2338 free items</a></p></section>
+<section class="latest-section"><h2>Latest additions</h2><div class="grid"><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/psalm_133_librivox" alt="Psalm 133"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/psalm-133-d1cebfcd.html">Psalm 133</a></h3>
+<p class="meta">Unknown · 2006<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Unknown · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/psalm-133-d1cebfcd.html">Details</a>
+<a class="copy" href="https://archive.org/details/psalm_133_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/arabic_language_learning_collection_vol_001_1408_librivox" alt="Arabic Language Learning Collection, Vol. 001"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/arabic-language-learning-collection-vol-001-5d81b243.html">Arabic Language Learning Collection, Vol. 001</a></h3>
+<p class="meta">Various · 2014<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Various · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/arabic-language-learning-collection-vol-001-5d81b243.html">Details</a>
+<a class="copy" href="https://archive.org/details/arabic_language_learning_collection_vol_001_1408_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/talisman_0810_librivox" alt="The Talisman"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-talisman-bb0da4a8.html">The Talisman</a></h3>
+<p class="meta">Sir Walter Scott · 2008<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Sir Walter Scott · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-talisman-bb0da4a8.html">Details</a>
+<a class="copy" href="https://archive.org/details/talisman_0810_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/bible_web_old_testament_0901_librivox2" alt="World English Bible: Old Testament"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/world-english-bible-old-testament-d74725cc.html">World English Bible: Old Testament</a></h3>
+<p class="meta">World English Bible · 2009<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: World English Bible · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/world-english-bible-old-testament-d74725cc.html">Details</a>
+<a class="copy" href="https://archive.org/details/bible_web_old_testament_0901_librivox2" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/story_abraham_lincoln_hamilton_jl_librivox" alt="The Story of Abraham Lincoln"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-story-of-abraham-lincoln-37863598.html">The Story of Abraham Lincoln</a></h3>
+<p class="meta">Mary A. Hamilton · 2008<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Mary A. Hamilton · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-story-of-abraham-lincoln-37863598.html">Details</a>
+<a class="copy" href="https://archive.org/details/story_abraham_lincoln_hamilton_jl_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/gullibles_travels_etc_wt_1411_librivox" alt="Gullible&#x27;s Travels, Etc."><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/gullible-s-travels-etc-f1955f97.html">Gullible&#x27;s Travels, Etc.</a></h3>
+<p class="meta">Ring Lardner · 2014<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Ring Lardner · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/gullible-s-travels-etc-f1955f97.html">Details</a>
+<a class="copy" href="https://archive.org/details/gullibles_travels_etc_wt_1411_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/adventures_tom_sawyer_3_1903_librivox" alt="The Adventures of Tom Sawyer (version 3)"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-adventures-of-tom-sawyer-version-3-8c86719a.html">The Adventures of Tom Sawyer (version 3)</a></h3>
+<p class="meta">Mark Twain · 2019<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Mark Twain · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-adventures-of-tom-sawyer-version-3-8c86719a.html">Details</a>
+<a class="copy" href="https://archive.org/details/adventures_tom_sawyer_3_1903_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/sklepy_cynamonowe_1004_librivox" alt="Sklepy cynamonowe"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/sklepy-cynamonowe-8091f6c2.html">Sklepy cynamonowe</a></h3>
+<p class="meta">Bruno Schulz · 2010<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Bruno Schulz · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/sklepy-cynamonowe-8091f6c2.html">Details</a>
+<a class="copy" href="https://archive.org/details/sklepy_cynamonowe_1004_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/hollow_needle" alt="The Hollow Needle: Further Adventures of Arsene Lupin"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-hollow-needle-further-adventures-of-arsene-lupin-fce93271.html">The Hollow Needle: Further Adventures of Arsene Lupin</a></h3>
+<p class="meta">Maurice Leblanc · 2007<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Maurice Leblanc · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-hollow-needle-further-adventures-of-arsene-lupin-fce93271.html">Details</a>
+<a class="copy" href="https://archive.org/details/hollow_needle" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/amendments_2_librivox" alt="Amendments to the United States Constitution (version 2)"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/amendments-to-the-united-states-constitution-version-2-443ddd0d.html">Amendments to the United States Constitution (version 2)</a></h3>
+<p class="meta">Founding Fathers · 2006<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Founding Fathers · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/amendments-to-the-united-states-constitution-version-2-443ddd0d.html">Details</a>
+<a class="copy" href="https://archive.org/details/amendments_2_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/a_mystery_1703.poem_librivox" alt="A Mystery"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/a-mystery-217e9f3c.html">A Mystery</a></h3>
+<p class="meta">John Greenleaf Whittier · 2017<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: John Greenleaf Whittier · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/a-mystery-217e9f3c.html">Details</a>
+<a class="copy" href="https://archive.org/details/a_mystery_1703.poem_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/story_middle_ages_librivox" alt="The Story of the Middle Ages"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-story-of-the-middle-ages-fba998e1.html">The Story of the Middle Ages</a></h3>
+<p class="meta">Samuel B. Harding · 2007<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Samuel B. Harding · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-story-of-the-middle-ages-fba998e1.html">Details</a>
+<a class="copy" href="https://archive.org/details/story_middle_ages_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/anneofgreengables_sp_librivox" alt="Anne of Green Gables (version 6)"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/anne-of-green-gables-version-6-ac7ee07d.html">Anne of Green Gables (version 6)</a></h3>
+<p class="meta">Lucy Maud Montgomery · 2013<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Lucy Maud Montgomery · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/anne-of-green-gables-version-6-ac7ee07d.html">Details</a>
+<a class="copy" href="https://archive.org/details/anneofgreengables_sp_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/lilemysterieuse_1410_librivox" alt="L&#x27;île mystérieuse"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/l-le-myst-rieuse-51eaa348.html">L&#x27;île mystérieuse</a></h3>
+<p class="meta">Jules Verne · 2014<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Jules Verne · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/l-le-myst-rieuse-51eaa348.html">Details</a>
+<a class="copy" href="https://archive.org/details/lilemysterieuse_1410_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/trabajospersilesysigismunda_1512_librivox" alt="Los Trabajos de Persiles y Sigismunda"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/los-trabajos-de-persiles-y-sigismunda-c5bcaf37.html">Los Trabajos de Persiles y Sigismunda</a></h3>
+<p class="meta">Miguel de Cervantes Saavedra · 2015<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Miguel de Cervantes Saavedra · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/los-trabajos-de-persiles-y-sigismunda-c5bcaf37.html">Details</a>
+<a class="copy" href="https://archive.org/details/trabajospersilesysigismunda_1512_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/a_mao_e_a_luva_1401_librivox" alt="A Mão e a Luva"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/a-m-o-e-a-luva-e84f5b97.html">A Mão e a Luva</a></h3>
+<p class="meta">Joaquim Maria Machado de Assis · 2014<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Joaquim Maria Machado de Assis · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/a-m-o-e-a-luva-e84f5b97.html">Details</a>
+<a class="copy" href="https://archive.org/details/a_mao_e_a_luva_1401_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/childrensshortworksvol024_1709_librivox" alt="Children&#x27;s Short Works Collection, Vol. 024"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/children-s-short-works-collection-vol-024-330a4288.html">Children&#x27;s Short Works Collection, Vol. 024</a></h3>
+<p class="meta">Various · 2017<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Various · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/children-s-short-works-collection-vol-024-330a4288.html">Details</a>
+<a class="copy" href="https://archive.org/details/childrensshortworksvol024_1709_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-book"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/cb13_weather_1712_librivox" alt="Coffee Break Collection 13 - Weather"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-book"></use></svg>Books &amp; Audiobooks</span></div><div class="body">
+<span class="badge">Books &amp; Audiobooks · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/coffee-break-collection-13-weather-1ec785f6.html">Coffee Break Collection 13 - Weather</a></h3>
+<p class="meta">Various · 2017<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Various · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/coffee-break-collection-13-weather-1ec785f6.html">Details</a>
+<a class="copy" href="https://archive.org/details/cb13_weather_1712_librivox" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-film"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/klondike_1932" alt="Klondike"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-film"></use></svg>Films</span></div><div class="body">
+<span class="badge">Films · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/klondike-0f579fb6.html">Klondike</a></h3>
+<p class="meta"> · 1932<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Unknown creator · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/klondike-0f579fb6.html">Details</a>
+<a class="copy" href="https://archive.org/details/klondike_1932" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-film"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/TheRebelSet1959_754" alt="The Rebel Set (1959)"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-film"></use></svg>Films</span></div><div class="body">
+<span class="badge">Films · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-rebel-set-1959-d0c732ad.html">The Rebel Set (1959)</a></h3>
+<p class="meta"><br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Unknown creator · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-rebel-set-1959-d0c732ad.html">Details</a>
+<a class="copy" href="https://archive.org/details/TheRebelSet1959_754" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-film"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/war_comes_to_america" alt="War Comes to America"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-film"></use></svg>Films</span></div><div class="body">
+<span class="badge">Films · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/war-comes-to-america-87a222a2.html">War Comes to America</a></h3>
+<p class="meta"> · 1945<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Unknown creator · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/war-comes-to-america-87a222a2.html">Details</a>
+<a class="copy" href="https://archive.org/details/war_comes_to_america" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-film"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/SuckerMoney" alt="Sucker Money"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-film"></use></svg>Films</span></div><div class="body">
+<span class="badge">Films · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/sucker-money-62a7b6fc.html">Sucker Money</a></h3>
+<p class="meta">Willis Kent · 1933<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Willis Kent · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/sucker-money-62a7b6fc.html">Details</a>
+<a class="copy" href="https://archive.org/details/SuckerMoney" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-film"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/TheEmpererJones" alt="The Emperor Jones"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-film"></use></svg>Films</span></div><div class="body">
+<span class="badge">Films · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/the-emperor-jones-b13b0883.html">The Emperor Jones</a></h3>
+<p class="meta">Gifford Cochran, John Krimsky · 1933<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Gifford Cochran, John Krimsky · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/the-emperor-jones-b13b0883.html">Details</a>
+<a class="copy" href="https://archive.org/details/TheEmpererJones" target="_blank" rel="noopener">Open source</a></div>
+</div></article><article class="card kind-film"><div class="card-media"><img loading="lazy" width="640" height="360" src="https://archive.org/services/img/inside_information" alt="Inside Information"><span class="kind-tag"><svg aria-hidden="true"><use href="#icon-film"></use></svg>Films</span></div><div class="body">
+<span class="badge">Films · Public domain / CC0</span>
+<h3><a class="card-link" href="/item/inside-information-d9148a9a.html">Inside Information</a></h3>
+<p class="meta"> · 1934<br>Source: Internet Archive</p>
+<p class="meta credit-line">Credit: Unknown creator · Internet Archive · Public domain / CC0</p>
+<div class="actions"><a class="open" href="/item/inside-information-d9148a9a.html">Details</a>
+<a class="copy" href="https://archive.org/details/inside_information" target="_blank" rel="noopener">Open source</a></div>
 </div></article></div>
 <p class="more-wrap"><a href="/browse/">See everything →</a></p></section></main>
 
@@ -283,6 +285,7 @@
     <a href="/free-images/">Free Images</a>
     <a href="/free-books/">Free Books</a>
     <a href="/browse/">Browse All</a>
+    <a href="/collections/">Collections</a>
   </nav>
   <p>OpenShelf (working name) · Built only with free tools · Sources: Internet Archive, Openverse, LibriVox</p>
 </footer>

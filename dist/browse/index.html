@@ -2,11 +2,15 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Browse All Free Movies, Music, Images and Books | OpenShelf</title>
-<meta name="description" content="Browse 2700 free public-domain and openly licensed movies, music, images, books and audiobooks on OpenShelf.">
+<meta name="description" content="Browse 2338 free public-domain and openly licensed movies, music, images, books and audiobooks on OpenShelf.">
 <link rel="canonical" href="https://openshelf-free.pages.dev/browse/">
 <meta property="og:title" content="Browse All Free Movies, Music, Images and Books | OpenShelf">
-<meta property="og:description" content="Browse 2700 free public-domain and openly licensed movies, music, images, books and audiobooks on OpenShelf.">
+<meta property="og:description" content="Browse 2338 free public-domain and openly licensed movies, music, images, books and audiobooks on OpenShelf.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://openshelf-free.pages.dev/browse/">
+<meta property="og:image" content="https://openshelf-free.pages.dev/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,19 +20,19 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span>OpenShelf</span></a>
-<nav id="mainNav" class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav>
+<nav id="mainNav" class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a><a href="/collections/">Collections</a></nav>
 <div class="header-actions">
 <button id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
 <button id="langToggle" type="button">বাংলা</button>
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<main id="main"><section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
+<main id="main"><section class="hero"><p class="eyebrow">Free to explore · License shown · No sign-up</p>
 <h1>Browse everything on OpenShelf</h1>
-<p class="sub">2700 free items: 900 movies, 900 music &amp; sound, 360 images, 540 books &amp; audiobooks. New items are added every day.</p>
+<p class="sub">2338 free items: 810 movies, 736 music &amp; sound, 287 images, 505 books &amp; audiobooks. New items are added every day.</p>
 <button id="filterToggle" class="filter-toggle" type="button" aria-controls="browseControls" aria-expanded="false">Search &amp; filter</button>
 <div id="browseControls" class="browse-controls">
 <label class="visually-hidden" for="q">Search all free items</label>
-<input id="q" type="search" placeholder="Search 2700 free items...">
+<input id="q" type="search" placeholder="Search 2338 free items...">
 <label class="visually-hidden" for="kind">Choose a category</label>
 <select id="kind"><option value="">All kinds</option><option value="film">Movies</option><option value="music">Music</option><option value="image">Images</option><option value="book">Books</option></select>
 <button id="filterClose" class="filter-close" type="button">Show results</button>
@@ -85,7 +89,7 @@ document.getElementById('filterClose').addEventListener('click',()=>setFilterOpe
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setFilterOpen(false);});
 </script></main>
 <footer>
-<nav aria-label="Footer navigation"><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav>
+<nav aria-label="Footer navigation"><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a><a href="/collections/">Collections</a><a href="/about/">About</a><a href="/licenses/">Licenses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
 <p>OpenShelf · Free for everyone · Public-domain and openly licensed works, linked to their sources. Verify the license on the source page before commercial use.</p></footer>
 <script>
 const burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
