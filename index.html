@@ -10,6 +10,11 @@
 <meta property="og:title" content="OpenShelf — Free Movies, Music, Images & Books">
 <meta property="og:description" content="Watch, read, listen and create legally free. Public-domain and openly licensed works with clear license badges.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://openshelf-free.pages.dev/">
+<meta property="og:image" content="https://openshelf-free.pages.dev/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OpenShelf","url":"https://openshelf-free.pages.dev/","description":"Public-domain and openly licensed movies, music, images, books and audiobooks in one place.","inLanguage":["en","bn"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +36,7 @@
     <a href="/free-images/">Free Images</a>
     <a href="/free-books/">Free Books</a>
     <a href="/browse/">Browse All</a>
+    <a href="/collections/">Collections</a>
   </nav>
   <div class="header-actions">
     <button id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
@@ -71,20 +77,16 @@
 
   <section id="results" class="grid" aria-live="polite"></section>
 
-  <section class="panel">
-    <div class="section-head"><h2>Latest additions</h2></div>
-    <div id="latest" class="grid"></div>
-  </section>
-
   <section id="collections" class="panel">
     <h2 data-en="Starter collections" data-bn="শুরুর সংগ্রহ">Starter collections</h2>
     <div class="chips">
-      <button class="chip" data-q="Charlie Chaplin" type="button">Classic comedy films</button>
-      <button class="chip" data-q="Sherlock Holmes" type="button">Sherlock Holmes</button>
-      <button class="chip" data-q="piano" type="button">Piano music</button>
-      <button class="chip" data-q="Dhaka" type="button">Dhaka images</button>
-      <button class="chip" data-q="space" type="button">Space</button>
-      <button class="chip" data-q="folk song" type="button">Folk songs</button>
+      <a class="chip" href="/collections/classic-movies/">Classic movies</a>
+      <a class="chip" href="/collections/music-for-videos/">Music for videos</a>
+      <a class="chip" href="/collections/free-images-for-design/">Images for design</a>
+      <a class="chip" href="/collections/sherlock-holmes/">Sherlock Holmes</a>
+      <a class="chip" href="/collections/space-and-science/">Space and science</a>
+      <a class="chip" href="/collections/classic-comedy/">Classic Comedy</a>
+      <a class="chip" href="/collections/">All collections</a>
     </div>
   </section>
 
@@ -96,7 +98,7 @@
       <li><strong>CC BY-SA</strong> — free with credit; shared adaptations keep the same license.</li>
       <li><strong>Check source</strong> — license not confirmed yet. Open the source page and verify before use.</li>
     </ul>
-    <p class="note">Copyright terms differ by country. Always open the source page and verify the license before commercial use. Found a mistake? Report it and the item will be removed or corrected.</p>
+    <p class="note">Copyright terms differ by country. Always open the source page and verify the license before commercial use. <a href="/contact/">Report a mistake</a> and the item will be checked, corrected or removed.</p>
   </section>
 </main>
 
@@ -107,6 +109,7 @@
     <a href="/free-images/">Free Images</a>
     <a href="/free-books/">Free Books</a>
     <a href="/browse/">Browse All</a>
+    <a href="/collections/">Collections</a>
   </nav>
   <p>OpenShelf (working name) · Built only with free tools · Sources: Internet Archive, Openverse, LibriVox</p>
 </footer>

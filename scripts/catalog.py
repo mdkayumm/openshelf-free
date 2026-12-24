@@ -97,7 +97,7 @@ def openverse_items(kind, topic, rows=20):
             "source": "Openverse" + (f" / {x['source']}" if x.get("source") else ""),
             "url": url,
             "thumb": (x.get("thumbnail") or x.get("url") or "") if kind == "image" else "",
-            "audio": x.get("url") or "" if kind == "audio" else "",
+            "audio": x.get("url") or "" if kind == "music" else "",
             "attribution": x.get("attribution") or "",
             "description": f"Free {kind} about {topic}, openly licensed for commercial use with credit where required.",
         })
@@ -108,8 +108,14 @@ def license_label(license_value):
     l = str(license_value or "").lower()
     if "cc0" in l or "publicdomain" in l or "pdm" in l:
         return "Public domain / CC0"
+    if "by-nc-nd" in l or "by-nd-nc" in l:
+        return "Non-commercial · no derivatives"
+    if "by-nc-sa" in l:
+        return "Non-commercial · credit + share alike"
     if "by-nc" in l:
         return "Non-commercial only"
+    if "by-nd" in l:
+        return "CC BY-ND · credit, no derivatives"
     if "by-sa" in l:
         return "CC BY-SA · credit + share alike"
     if l == "by" or "/by" in l or "by/" in l:
@@ -117,6 +123,44 @@ def license_label(license_value):
     if l:
         return "License: " + l.upper()
     return "Check source license"
+
+
+UNWANTED_TITLE = re.compile(
+    r"^(LL-Q\d+|[a-z]{2}(?:-[a-z]{2})?-[a-z]+$)|loquax|"
+    r"\b(sex|sexual|erotic|erotikon|seduction|porn|adult|nude|nudist|naked|rape|"
+    r"child molester|training bra|16 year old girls|disturbed children|"
+    r"nazi|hitler|white power|kkk)\b", re.I)
+
+
+def unwanted(item):
+    """Keep out pronunciation records, sensitive titles and unknown licenses."""
+    return (not str(item.get("license") or "").strip()
+            or bool(UNWANTED_TITLE.search(str(item.get("title") or ""))))
+
+
+def title_key(item):
+    title = re.sub(r"\W+", " ", str(item.get("title") or "").lower()).strip()
+    if item.get("kind") in ("film", "book"):
+        return (item.get("kind"), title)
+    return (item.get("kind"), title, str(item.get("creator") or "").lower().strip())
+
+
+def clean_catalog(catalog):
+    """Remove unwanted items and duplicate titles, keeping the richest record."""
+    best = {}
+    order = []
+    for item in catalog:
+        if unwanted(item):
+            continue
+        key = title_key(item)
+        score = (bool(item.get("thumb")), bool(item.get("creator")),
+                 bool(item.get("year")), len(str(item.get("description") or "")))
+        if key not in best:
+            best[key] = (score, item)
+            order.append(key)
+        elif score > best[key][0]:
+            best[key] = (score, item)
+    return [best[key][1] for key in order]
 
 
 KIND_META = {
@@ -177,6 +221,10 @@ def page(title, description, body, canonical):
 <meta property="og:title" content="{html.escape(title)} | OpenShelf">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE}/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -186,7 +234,7 @@ def page(title, description, body, canonical):
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
 <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><span>OpenShelf</span></a>
-<nav id="mainNav" class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav>
+<nav id="mainNav" class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a><a href="/collections/">Collections</a></nav>
 <div class="header-actions">
 <button id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
 <button id="langToggle" type="button">বাংলা</button>
@@ -194,7 +242,7 @@ def page(title, description, body, canonical):
 </div></header>
 <main id="main">{body}</main>
 <footer>
-<nav aria-label="Footer navigation"><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a></nav>
+<nav aria-label="Footer navigation"><a href="/free-movies/">Free Movies</a><a href="/free-music/">Free Music</a><a href="/free-images/">Free Images</a><a href="/free-books/">Free Books</a><a href="/browse/">Browse All</a><a href="/collections/">Collections</a><a href="/about/">About</a><a href="/licenses/">Licenses</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
 <p>OpenShelf · Free for everyone · Public-domain and openly licensed works, linked to their sources. Verify the license on the source page before commercial use.</p></footer>
 <script>
 const burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
@@ -213,11 +261,72 @@ document.addEventListener('error',e=>{{const img=e.target;if(img instanceof HTML
 </body></html>"""
 
 
+COLLECTIONS = [
+    ("classic-movies", "Classic Movies to Watch Free", "film", r"chaplin|keaton|casablanca|metropolis|nosferatu|wizard|king kong|dracula|frankenstein",
+     "Start with famous public-domain and openly licensed classics. Open any title to see its creator, source and license before watching."),
+    ("family-movies", "Family-Friendly Free Movies", "film", r"cartoon|animation|adventure|jungle|alice|oz|treasure|pirate|robin hood",
+     "Adventure, animation and storybook titles selected from the free movie shelf for an easy family movie night."),
+    ("music-for-videos", "Free Music for Videos", "music", r"piano|guitar|jazz|folk|ambient|instrumental|soundtrack|beat",
+     "Music and sound for creators. Check each badge: some tracks need credit, and non-commercial tracks must not be used to earn money."),
+    ("nature-sounds", "Nature Sounds and Calm Audio", "music", r"rain|ocean|river|forest|bird|night|wind|nature|water",
+     "Rain, water, forest and night sounds for focus, sleep, study and video backgrounds, each linked to its original source."),
+    ("free-images-for-design", "Free Images for Websites and Design", "image", r"city|architecture|nature|travel|food|market|bridge|mountain|ocean",
+     "Openly licensed images for websites, thumbnails and design. The credit line and license stay visible on every card."),
+    ("space-and-science", "Space and Science Collection", None, r"space|moon|mars|planet|star|science|nasa|earth|cosmos",
+     "Space films, science images, books and sounds gathered from public-domain and openly licensed sources."),
+    ("sherlock-holmes", "Sherlock Holmes Books and Audiobooks", "book", r"sherlock|holmes|conan doyle",
+     "Detective stories and audiobook recordings featuring Sherlock Holmes, ready to read or listen to from the source."),
+    ("classic-literature", "Classic Literature and Audiobooks", "book", r"pride|alice|treasure|frankenstein|dracula|moby|great expectations|jane eyre|wuthering|odyssey",
+     "Well-known classic books and LibriVox audiobooks, with source and license information on every item page."),
+    ("history-collection", "History Films, Books and Images", None, r"history|ancient|rome|egypt|war|revolution|century|empire",
+     "History across film, books, images and sound. Historical works may contain difficult subjects, so read the item page first."),
+    ("classic-comedy", "Classic Comedy Films", "film", r"chaplin|keaton|comedy|laurel|hardy|buster|charlie",
+     "Chaplin, Keaton and other classic comedy from public-domain and openly licensed sources."),
+]
+
+TRUST_PAGES = {
+    "about": ("About OpenShelf", "What OpenShelf is and how it works.", """<h1>About OpenShelf</h1>
+<p>OpenShelf gathers public-domain and openly licensed movies, music, images, books and audiobooks in one searchable place.</p>
+<p>Files stay with their original sources, including Internet Archive, Openverse and LibriVox. OpenShelf links to those sources and shows the creator, source and license information available for each item.</p>
+<p>The goal is simple: help everyone watch, read, listen and create legally, without sign-up.</p>"""),
+    "licenses": ("Licenses and Safe Use", "How to understand OpenShelf license badges.", """<h1>Licenses and safe use</h1>
+<ul><li><strong>Public domain / CC0:</strong> generally no copyright conditions.</li>
+<li><strong>CC BY:</strong> credit the creator.</li>
+<li><strong>CC BY-SA:</strong> credit the creator and share adaptations under the same license.</li>
+<li><strong>CC BY-ND:</strong> credit the creator and do not share changed versions.</li>
+<li><strong>Non-commercial:</strong> do not use the work to earn money.</li></ul>
+<p>Copyright terms differ by country and source metadata can be wrong. Always open the source page and verify the license before commercial use.</p>"""),
+    "privacy": ("Privacy", "OpenShelf privacy information.", """<h1>Privacy</h1>
+<p>OpenShelf does not require an account and does not ask visitors for payment details.</p>
+<p>Cloudflare Web Analytics may count page views, visits, country, device type and referring site so the owner can understand whether the site is being used. OpenShelf does not sell visitor information.</p>
+<p>When you open an item, you leave OpenShelf and the source website's own privacy rules apply.</p>"""),
+    "terms": ("Terms of Use", "OpenShelf terms of use.", """<h1>Terms of use</h1>
+<p>OpenShelf is a link directory for public-domain and openly licensed works. It does not host the listed media files.</p>
+<p>You are responsible for checking the license and local law before reusing any work, especially for commercial use.</p>
+<p>Items may be corrected or removed when a source, license or rights problem is reported.</p>"""),
+    "contact": ("Contact and Report a Problem", "Contact OpenShelf or report a rights problem.", """<h1>Contact and report a problem</h1>
+<p>Found a wrong license, broken link, sensitive item or rights problem?</p>
+<p><a class="open source-button" href="https://github.com/mdkayumm/openshelf-free/issues/new" target="_blank" rel="noopener">Report it on GitHub</a></p>
+<p>Please include the OpenShelf item address and the source address. Reported items will be checked and corrected or removed when needed.</p>"""),
+}
+
+
+def collection_items(catalog, kind, pattern, limit=48):
+    rx = re.compile(pattern, re.I)
+    chosen = [i for i in reversed(catalog)
+              if (not kind or i["kind"] == kind)
+              and rx.search(i["title"] + " " + str(i.get("creator") or "") + " " + str(i.get("description") or ""))]
+    if len(chosen) < 12 and kind:
+        chosen += [i for i in reversed(catalog) if i["kind"] == kind and i not in chosen]
+    return chosen[:limit]
+
+
 def build(catalog):
+    catalog = clean_catalog(catalog)
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
-    for name in ["index.html", "styles.css", "app.js"]:
+    for name in ["index.html", "styles.css", "app.js", "og.svg"]:
         shutil.copy(ROOT / name, DIST / name)
     slim = [{k: i.get(k, "") for k in
              ["kind", "title", "creator", "year", "license", "source", "url", "thumb", "slug"]}
@@ -231,7 +340,7 @@ def build(catalog):
         items = [i for i in reversed(catalog) if i["kind"] == kind]
         folder = DIST / path
         folder.mkdir()
-        body = f"""<section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
+        body = f"""<section class="hero"><p class="eyebrow">Free to explore · License shown · No sign-up</p>
 <h1>{html.escape(heading)}</h1><p class="sub">{html.escape(intro)}</p>
 <p class="sub">{len(items)} items and growing every day.</p></section>
 <section class="grid category-grid" id="categoryGrid">{''.join(card(i, '/') for i in items)}</section>
@@ -298,7 +407,7 @@ Source: {html.escape(item['source'])}</p>
     # Browse-all page: every item, searchable in the browser
     browse = DIST / "browse"; browse.mkdir()
     counts = {k: sum(1 for i in catalog if i["kind"] == k) for k in KIND_META}
-    body = f"""<section class="hero"><p class="eyebrow">Free · Legal · No sign-up</p>
+    body = f"""<section class="hero"><p class="eyebrow">Free to explore · License shown · No sign-up</p>
 <h1>Browse everything on OpenShelf</h1>
 <p class="sub">{len(catalog)} free items: {counts['film']} movies, {counts['music']} music &amp; sound, {counts['image']} images, {counts['book']} books &amp; audiobooks. New items are added every day.</p>
 <button id="filterToggle" class="filter-toggle" type="button" aria-controls="browseControls" aria-expanded="false">Search &amp; filter</button>
@@ -366,6 +475,36 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
         body, f"{SITE}/browse/"), encoding="utf-8")
     urls.append(f"{SITE}/browse/")
 
+    # Curated collections: useful entry points for visitors and search engines
+    collections_dir = DIST / "collections"; collections_dir.mkdir()
+    collection_cards = []
+    for slug, title, kind, pattern, intro in COLLECTIONS:
+        items = collection_items(catalog, kind, pattern)
+        folder = collections_dir / slug; folder.mkdir()
+        body = f"""<section class="hero"><p class="eyebrow">Curated collection</p>
+<h1>{html.escape(title)}</h1><p class="sub">{html.escape(intro)}</p>
+<p class="sub">{len(items)} selected items. Every card shows its source and license.</p></section>
+<section class="grid">{''.join(card(i, '/') for i in items)}</section>
+<p class="more-wrap"><a href="/collections/">See all collections</a> · <a href="/browse/">Browse everything</a></p>"""
+        (folder / "index.html").write_text(page(title, intro, body, f"{SITE}/collections/{slug}/"), encoding="utf-8")
+        urls.append(f"{SITE}/collections/{slug}/")
+        collection_cards.append(f'<article class="card"><div class="body"><h3><a class="card-link" href="/collections/{slug}/">{html.escape(title)}</a></h3><p class="meta">{html.escape(intro)}</p><div class="actions"><a class="open" href="/collections/{slug}/">Open collection</a></div></div></article>')
+    body = f"""<section class="hero"><p class="eyebrow">Start here</p><h1>Free collections</h1>
+<p class="sub">Curated shelves for movies, music, images, books and audiobooks. Each item keeps its creator, source and license badge.</p></section>
+<section class="grid">{''.join(collection_cards)}</section>"""
+    (collections_dir / "index.html").write_text(page(
+        "Free Collections of Movies, Music, Images and Books",
+        "Curated public-domain and openly licensed collections on OpenShelf.",
+        body, f"{SITE}/collections/"), encoding="utf-8")
+    urls.append(f"{SITE}/collections/")
+
+    # Trust and rights pages
+    for slug, (title, desc, content) in TRUST_PAGES.items():
+        folder = DIST / slug; folder.mkdir()
+        body = f'<section class="panel prose">{content}</section>'
+        (folder / "index.html").write_text(page(title, desc, body, f"{SITE}/{slug}/"), encoding="utf-8")
+        urls.append(f"{SITE}/{slug}/")
+
     # Homepage: live counts + latest items, visible without searching
     home = (DIST / "index.html").read_text(encoding="utf-8")
     for kind_name, count in counts.items():
@@ -373,8 +512,8 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
             f'data-count="{kind_name}">…',
             f'data-count="{kind_name}">{count} free items', 1)
     latest = "".join(card(i, "/") for i in list(reversed(catalog))[:24])
-    stats = f"""<section class="hero stats-band"><h2>Everything here is free and legal</h2>
-<p class="sub"><strong>{len(catalog)} items</strong> and growing by 150 every day:
+    stats = f"""<section class="hero stats-band"><h2>Free to explore, with the license shown clearly</h2>
+<p class="sub"><strong>{len(catalog)} items</strong> with new items added every day:
 <a href="/free-movies/">{counts['film']} free movies</a> ·
 <a href="/free-music/">{counts['music']} free music &amp; sound</a> ·
 <a href="/free-images/">{counts['image']} free images</a> ·
@@ -421,7 +560,9 @@ def main():
     state_path = DATA / "state.json"
     catalog = json.loads(catalog_path.read_text()) if catalog_path.exists() else []
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
+    catalog = clean_catalog(catalog)
     seen = {i["url"] for i in catalog}
+    seen_titles = {title_key(i) for i in catalog}
     today = date.today().isoformat()
     added = []
 
@@ -430,13 +571,12 @@ def main():
         for item in items:
             if count >= limit or len(added) >= target:
                 break
-            if item["url"] in seen:
-                continue
-            if re.search(r"\b(sex|erotic|nude|porn|adult)\b", item["title"], re.I):
+            if item["url"] in seen or title_key(item) in seen_titles or unwanted(item):
                 continue
             item["slug"] = slugify(item["title"], item["url"])
             item["added"] = today
             seen.add(item["url"])
+            seen_titles.add(title_key(item))
             added.append(item)
             count += 1
         return count

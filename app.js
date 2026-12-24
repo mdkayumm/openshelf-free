@@ -19,9 +19,12 @@ const kindClass = (kind) => ({film:"film",music:"music",audio:"music",image:"ima
 function licenseBadge(license) {
   const l = String(license || "").toLowerCase();
   if (l.includes("cc0") || l.includes("publicdomain") || l.includes("pdm")) return ["PUBLIC DOMAIN / CC0", ""];
-  if (l === "by" || l.includes("by/") || l.includes("/by")) return ["CC BY · CREDIT REQUIRED", ""];
-  if (l.includes("by-sa")) return ["CC BY-SA · CREDIT + SHARE ALIKE", ""];
+  if (l.includes("by-nc-nd") || l.includes("by-nd-nc")) return ["NON-COMMERCIAL · NO DERIVATIVES", "warn"];
+  if (l.includes("by-nc-sa")) return ["NON-COMMERCIAL · CREDIT + SHARE ALIKE", "warn"];
   if (l.includes("by-nc")) return ["NON-COMMERCIAL ONLY", "warn"];
+  if (l.includes("by-nd")) return ["CC BY-ND · CREDIT, NO DERIVATIVES", ""];
+  if (l.includes("by-sa")) return ["CC BY-SA · CREDIT + SHARE ALIKE", ""];
+  if (l === "by" || l.includes("by/") || l.includes("/by")) return ["CC BY · CREDIT REQUIRED", ""];
   if (l) return [("LICENSE: " + l).toUpperCase(), ""];
   return ["CHECK SOURCE LICENSE", "warn"];
 }
@@ -209,13 +212,3 @@ document.addEventListener("error", (e) => {
 
 runSearch("classic");
 
-fetch("catalog.json").then(r => r.json()).then(items => {
-  const el = document.getElementById("latest");
-  if (!el || !items.length) return;
-  el.innerHTML = items.slice(-24).reverse().map(i => card({
-    kind: {film:"Film",music:"Music",image:"Image",book:"Audiobook"}[i.kind] || i.kind,
-    title: i.title, creator: i.creator, year: i.year,
-    license: i.license, source: i.source, url: i.url, pageUrl: "item/" + i.slug + ".html",
-    thumb: i.thumb, attribution: i.attribution || ""
-  })).join("");
-}).catch(() => {});
