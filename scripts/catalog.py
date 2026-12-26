@@ -334,7 +334,8 @@ def build(catalog):
     (DIST / "catalog.json").write_text(
         json.dumps(slim, ensure_ascii=False), encoding="utf-8")
 
-    urls = [SITE + "/"]
+    latest_added = max((str(i.get("added") or "2026-12-13") for i in catalog), default="2026-12-13")
+    urls = [(SITE + "/", latest_added)]
     # Category landing pages (search entry points)
     for kind, (label, icon, path, heading, intro) in KIND_META.items():
         items = [i for i in reversed(catalog) if i["kind"] == kind]
@@ -360,7 +361,7 @@ def build(catalog):
 </script>"""
         (folder / "index.html").write_text(
             page(heading, intro, body, f"{SITE}/{path}/"), encoding="utf-8")
-        urls.append(f"{SITE}/{path}/")
+        urls.append((f"{SITE}/{path}/", max((str(i.get("added") or "2026-12-13") for i in items), default=latest_added)))
 
     # Item pages
     item_dir = DIST / "item"
@@ -402,7 +403,7 @@ Source: {html.escape(item['source'])}</p>
         (item_dir / f"{item['slug']}.html").write_text(
             page(item["title"], desc, body, f"{SITE}/item/{item['slug']}.html"),
             encoding="utf-8")
-        urls.append(f"{SITE}/item/{item['slug']}.html")
+        urls.append((f"{SITE}/item/{item['slug']}.html", str(item.get("added") or "2026-12-13")))
 
     # Browse-all page: every item, searchable in the browser
     browse = DIST / "browse"; browse.mkdir()
@@ -473,7 +474,7 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
         "Browse All Free Movies, Music, Images and Books",
         f"Browse {len(catalog)} free public-domain and openly licensed movies, music, images, books and audiobooks on OpenShelf.",
         body, f"{SITE}/browse/"), encoding="utf-8")
-    urls.append(f"{SITE}/browse/")
+    urls.append((f"{SITE}/browse/", latest_added))
 
     # Curated collections: useful entry points for visitors and search engines
     collections_dir = DIST / "collections"; collections_dir.mkdir()
@@ -487,7 +488,7 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
 <section class="grid">{''.join(card(i, '/') for i in items)}</section>
 <p class="more-wrap"><a href="/collections/">See all collections</a> · <a href="/browse/">Browse everything</a></p>"""
         (folder / "index.html").write_text(page(title, intro, body, f"{SITE}/collections/{slug}/"), encoding="utf-8")
-        urls.append(f"{SITE}/collections/{slug}/")
+        urls.append((f"{SITE}/collections/{slug}/", max((str(i.get("added") or "2026-12-13") for i in items), default=latest_added)))
         collection_cards.append(f'<article class="card"><div class="body"><h3><a class="card-link" href="/collections/{slug}/">{html.escape(title)}</a></h3><p class="meta">{html.escape(intro)}</p><div class="actions"><a class="open" href="/collections/{slug}/">Open collection</a></div></div></article>')
     body = f"""<section class="hero"><p class="eyebrow">Start here</p><h1>Free collections</h1>
 <p class="sub">Curated shelves for movies, music, images, books and audiobooks. Each item keeps its creator, source and license badge.</p></section>
@@ -496,14 +497,14 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
         "Free Collections of Movies, Music, Images and Books",
         "Curated public-domain and openly licensed collections on OpenShelf.",
         body, f"{SITE}/collections/"), encoding="utf-8")
-    urls.append(f"{SITE}/collections/")
+    urls.append((f"{SITE}/collections/", latest_added))
 
     # Trust and rights pages
     for slug, (title, desc, content) in TRUST_PAGES.items():
         folder = DIST / slug; folder.mkdir()
         body = f'<section class="panel prose">{content}</section>'
         (folder / "index.html").write_text(page(title, desc, body, f"{SITE}/{slug}/"), encoding="utf-8")
-        urls.append(f"{SITE}/{slug}/")
+        urls.append((f"{SITE}/{slug}/", "2026-12-24"))
 
     # Homepage: live counts + latest items, visible without searching
     home = (DIST / "index.html").read_text(encoding="utf-8")
@@ -525,10 +526,9 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
         home = home.replace("</main>", stats + "</main>", 1)
         (DIST / "index.html").write_text(home, encoding="utf-8")
 
-    today = date.today().isoformat()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+    sitemap += [f"<url><loc>{u}</loc><lastmod>{modified}</lastmod></url>" for u, modified in urls]
     sitemap.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sitemap), encoding="utf-8")
     (DIST / "b6288f02a0f300f929afffbb76610982.txt").write_text("b6288f02a0f300f929afffbb76610982", encoding="utf-8")
