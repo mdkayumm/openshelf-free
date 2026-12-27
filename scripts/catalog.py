@@ -512,7 +512,28 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')setFilterOpen(false
         home = home.replace(
             f'data-count="{kind_name}">…',
             f'data-count="{kind_name}">{count} free items', 1)
-    latest = "".join(card(i, "/") for i in list(reversed(catalog))[:24])
+    # Latest additions: mix kinds, prefer commercial-use licences, and
+    # keep sensitive titles off the homepage (items stay in the catalog).
+    def homepage_ok(item):
+        return not UNWANTED_TITLE.search(str(item.get("title") or "")) and not re.search(
+            r"\bsexy\b", str(item.get("title") or ""), re.I)
+    def commercial(item):
+        return "nc" not in str(item.get("license") or "").lower()
+    pools = {}
+    for kind in ("film", "music", "book", "image"):
+        recent = [i for i in reversed(catalog) if i["kind"] == kind and homepage_ok(i)]
+        pools[kind] = [i for i in recent if commercial(i)] + [i for i in recent if not commercial(i)]
+    picked = []
+    seen_titles = set()
+    while len(picked) < 24 and any(pools.values()):
+        for kind in ("film", "music", "book", "image"):
+            while pools[kind] and re.sub(r"\W+", " ", pools[kind][0]["title"].lower()).strip() in seen_titles:
+                pools[kind].pop(0)
+            if pools[kind] and len(picked) < 24:
+                item = pools[kind].pop(0)
+                seen_titles.add(re.sub(r"\W+", " ", item["title"].lower()).strip())
+                picked.append(item)
+    latest = "".join(card(i, "/") for i in picked)
     stats = f"""<section class="hero stats-band"><h2>Free to explore, with the license shown clearly</h2>
 <p class="sub"><strong>{len(catalog)} items</strong> with new items added every day:
 <a href="/free-movies/">{counts['film']} free movies</a> ·
